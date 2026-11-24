@@ -1,0 +1,30 @@
+Connected to the University Event Registration Server at 127.0.0.1:9140
+Enter your student ID: S9999
+Authentication failed: 'S9999' is not a registered student ID. 2 attempt(s) left.
+Enter your student ID: S1001
+Authentication successful. Welcome, Amina (S1001)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           0            5  OPEN
+  102  Cybersecurity Seminar           4           0            4  OPEN
+  103  Research Conference             6           0            6  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 101
+Registration successful: you have place 1 of 5 at 101 AI Workshop.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 101
+Registration rejected: you are already registered for 101 AI Workshop.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 999
+Registration rejected: there is no event with ID 999.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1001.

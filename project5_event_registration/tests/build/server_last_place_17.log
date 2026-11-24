@@ -1,0 +1,57 @@
+[09:12:41.817] Event registration server listening on port 9127 (idle timeout 300 s, test delay in registration)
+[09:12:41.817]   Event 101 AI Workshop            capacity 5, registered 0
+[09:12:41.817]   Event 102 Cybersecurity Seminar  capacity 4, registered 0
+[09:12:41.817]   Event 103 Research Conference    capacity 6, registered 0
+[09:12:41.835] Client #1 connected from 127.0.0.1:37336
+[09:12:41.835] Connected clients (1): #1 (not logged in)
+[09:12:41.835] Client #2 connected from 127.0.0.1:37338
+[09:12:41.835] Connected clients (2): #1 (not logged in) #2 (not logged in)
+[09:12:41.835] Client #3 connected from 127.0.0.1:37344
+[09:12:41.835] Connected clients (3): #1 (not logged in) #2 (not logged in) #3 (not logged in)
+[09:12:41.835] Client #1: AUTH S1001 accepted (Amina)
+[09:12:41.835] Connected clients (3): #1 S1001 #2 (not logged in) #3 (not logged in)
+[09:12:41.835] Client #2: AUTH S1003 accepted (Chipo)
+[09:12:41.835] Connected clients (3): #1 S1001 #2 S1003 #3 (not logged in)
+[09:12:41.836] Client #3: AUTH S1002 accepted (Brian)
+[09:12:41.836] Connected clients (3): #1 S1001 #2 S1003 #3 S1002
+[09:12:41.866] Client #3: REGISTER S1002 -> 102 Cybersecurity Seminar OK (place 1 of 4)
+[09:12:41.896] Client #2: REGISTER S1003 -> 102 Cybersecurity Seminar OK (place 2 of 4)
+[09:12:41.927] Client #1: REGISTER S1001 -> 102 Cybersecurity Seminar OK (place 3 of 4)
+[09:12:41.927] Client #1 (S1001) logged out (QUIT)
+[09:12:41.927] Connected clients (2): #2 S1003 #3 S1002
+[09:12:41.927] Client #2 (S1003) logged out (QUIT)
+[09:12:41.927] Connected clients (1): #3 S1002
+[09:12:41.927] Client #3 (S1002) logged out (QUIT)
+[09:12:41.927] Connected clients (0): none
+[09:12:41.928] Client #4 connected from 127.0.0.1:37360
+[09:12:41.928] Connected clients (1): #4 (not logged in)
+[09:12:41.928] Client #4: AUTH S1001 accepted (Amina)
+[09:12:41.928] Connected clients (1): #4 S1001
+[09:12:41.928] Client #4 (S1001) logged out (QUIT)
+[09:12:41.928] Connected clients (0): none
+[09:12:41.932] Client #5 connected from 127.0.0.1:37366
+[09:12:41.932] Connected clients (1): #5 (not logged in)
+[09:12:41.932] Client #6 connected from 127.0.0.1:37378
+[09:12:41.932] Connected clients (2): #5 (not logged in) #6 (not logged in)
+[09:12:41.933] Client #5: AUTH S1011 accepted (Kemi)
+[09:12:41.933] Client #6: AUTH S1010 accepted (Jabari)
+[09:12:41.933] Connected clients (2): #5 S1011 #6 (not logged in)
+[09:12:41.933] Connected clients (2): #5 S1011 #6 S1010
+[09:12:41.963] Client #6: REGISTER S1010 -> 102 Cybersecurity Seminar OK (place 4 of 4)
+[09:12:41.963] Client #5: REGISTER S1011 -> 102 REJECTED (full, 4/4)
+[09:12:41.964] Client #5 (S1011) logged out (QUIT)
+[09:12:41.964] Connected clients (1): #6 S1010
+[09:12:41.964] Client #6 (S1010) logged out (QUIT)
+[09:12:41.964] Connected clients (0): none
+[09:12:41.965] Client #7 connected from 127.0.0.1:37386
+[09:12:41.965] Connected clients (1): #7 (not logged in)
+[09:12:41.965] Client #7: AUTH S1001 accepted (Amina)
+[09:12:41.965] Connected clients (1): #7 S1001
+[09:12:41.965] Client #7 (S1001) logged out (QUIT)
+[09:12:41.965] Connected clients (0): none
+[09:12:41.982] Shutting down: notifying 0 connected client(s)
+[09:12:41.982] Final registrations:
+[09:12:41.982]   101 AI Workshop            0/5: (none)
+[09:12:41.982]   102 Cybersecurity Seminar  4/4: S1002 S1003 S1001 S1010
+[09:12:41.982]   103 Research Conference    0/6: (none)
+[09:12:41.982] Server stopped after serving 7 connection(s)

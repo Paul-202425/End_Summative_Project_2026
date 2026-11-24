@@ -1,0 +1,3 @@
+220 WELCOME University Event Registration Server
+403 NOT_AUTHENTICATED log in first with AUTH <student_id>
+221 BYE guest

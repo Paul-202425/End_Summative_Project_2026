@@ -1,0 +1,14 @@
+Connected to the University Event Registration Server at 127.0.0.1:9104
+Enter your student ID: S1006
+Authentication successful. Welcome, Farai (S1006)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           0            5  OPEN
+  102  Cybersecurity Seminar           4           0            4  OPEN
+  103  Research Conference             6           0            6  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 
+The server is shutting down. Your registrations are saved.
+Registration session closed. Goodbye, S1006.

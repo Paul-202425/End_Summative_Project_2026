@@ -1,0 +1,13 @@
+race_test: 10 simultaneous clients register for event 103 at the same moment
+  client  1  S1001  -> 201 REGISTERED 103 2 6 Research Conference
+  client  2  S1002  -> 201 REGISTERED 103 1 6 Research Conference
+  client  3  S1003  -> 410 FULL 103 6 6 Research Conference
+  client  4  S1004  -> 201 REGISTERED 103 3 6 Research Conference
+  client  5  S1005  -> 201 REGISTERED 103 6 6 Research Conference
+  client  6  S1006  -> 201 REGISTERED 103 5 6 Research Conference
+  client  7  S1007  -> 410 FULL 103 6 6 Research Conference
+  client  8  S1008  -> 410 FULL 103 6 6 Research Conference
+  client  9  S1009  -> 201 REGISTERED 103 4 6 Research Conference
+  client 10  S1010  -> 410 FULL 103 6 6 Research Conference
+Result: 6 registered, 4 rejected as full, 0 rejected as duplicate, 0 other
+Event 103 now has 6/6 registered: capacity respected

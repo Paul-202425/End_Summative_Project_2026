@@ -1,0 +1,18 @@
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S1010
+Authentication successful. Welcome, Jabari (S1010)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           1            4  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           0            6  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 103
+Registration successful: you have place 5 of 6 at 103 Research Conference.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1010.

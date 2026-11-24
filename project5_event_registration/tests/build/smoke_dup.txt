@@ -1,0 +1,7 @@
+race_test: 4 simultaneous clients register for event 101 at the same moment (all as the SAME student)
+  client  1  S1009  -> 201 REGISTERED 101 2 5 AI Workshop
+  client  2  S1009  -> 409 DUPLICATE 101 AI Workshop
+  client  3  S1009  -> 409 DUPLICATE 101 AI Workshop
+  client  4  S1009  -> 409 DUPLICATE 101 AI Workshop
+Result: 1 registered, 0 rejected as full, 3 rejected as duplicate, 0 other
+Event 101 now has 2/5 registered: capacity respected

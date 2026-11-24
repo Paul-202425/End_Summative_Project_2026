@@ -1,0 +1,222 @@
+[09:11:44.845] Event registration server listening on port 9130 (idle timeout 300 s, test delay in registration)
+[09:11:44.845]   Event 101 AI Workshop            capacity 5, registered 0
+[09:11:44.845]   Event 102 Cybersecurity Seminar  capacity 4, registered 0
+[09:11:44.845]   Event 103 Research Conference    capacity 6, registered 0
+[09:11:44.894] Client #1 connected from 127.0.0.1:38586
+[09:11:44.894] Connected clients (1): #1 (not logged in)
+[09:11:44.895] Client #2 connected from 127.0.0.1:38602
+[09:11:44.895] Connected clients (2): #1 (not logged in) #2 (not logged in)
+[09:11:44.895] Client #3 connected from 127.0.0.1:38594
+[09:11:44.895] Connected clients (3): #1 (not logged in) #2 (not logged in) #3 (not logged in)
+[09:11:44.896] Client #2: AUTH S1006 accepted (Farai)
+[09:11:44.896] Client #4 connected from 127.0.0.1:38618
+[09:11:44.896] Connected clients (4): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in)
+[09:11:44.896] Client #5 connected from 127.0.0.1:38632
+[09:11:44.896] Connected clients (5): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in)
+[09:11:44.897] Client #4: AUTH S1003 accepted (Chipo)
+[09:11:44.897] Connected clients (5): #1 (not logged in) #2 S1006 #3 (not logged in) #4 (not logged in) #5 (not logged in)
+[09:11:44.897] Client #3: AUTH S1005 accepted (Esi)
+[09:11:44.897] Connected clients (5): #1 (not logged in) #2 S1006 #3 (not logged in) #4 S1003 #5 (not logged in)
+[09:11:44.897] Client #1: AUTH S1001 accepted (Amina)
+[09:11:44.897] Client #6 connected from 127.0.0.1:38634
+[09:11:44.897] Connected clients (6): #1 (not logged in) #2 S1006 #3 (not logged in) #4 S1003 #5 (not logged in) #6 (not logged in)
+[09:11:44.897] Client #5: AUTH S1004 accepted (David)
+[09:11:44.898] Client #7 connected from 127.0.0.1:38658
+[09:11:44.898] Connected clients (7): #1 (not logged in) #2 S1006 #3 (not logged in) #4 S1003 #5 (not logged in) #6 (not logged in) #7 (not logged in)
+[09:11:44.898] Client #6: AUTH S1002 accepted (Brian)
+[09:11:44.898] Connected clients (7): #1 S1001 #2 S1006 #3 (not logged in) #4 S1003 #5 (not logged in) #6 (not logged in) #7 (not logged in)
+[09:11:44.898] Connected clients (7): #1 S1001 #2 S1006 #3 (not logged in) #4 S1003 #5 S1004 #6 (not logged in) #7 (not logged in)
+[09:11:44.898] Connected clients (7): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 (not logged in) #7 (not logged in)
+[09:11:44.898] Connected clients (7): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 (not logged in)
+[09:11:44.899] Client #8 connected from 127.0.0.1:38644
+[09:11:44.899] Connected clients (8): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 (not logged in) #8 (not logged in)
+[09:11:44.899] Client #7: AUTH S1008 accepted (Hassan)
+[09:11:44.899] Client #9 connected from 127.0.0.1:38660
+[09:11:44.899] Connected clients (9): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:11:44.899] Client #8: AUTH S1007 accepted (Grace)
+[09:11:44.900] Connected clients (9): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 (not logged in) #9 (not logged in)
+[09:11:44.900] Connected clients (9): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 (not logged in)
+[09:11:44.900] Client #9: AUTH S1009 accepted (Imani)
+[09:11:44.900] Connected clients (9): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009
+[09:11:44.900] Client #10 connected from 127.0.0.1:38662
+[09:11:44.900] Connected clients (10): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 (not logged in)
+[09:11:44.900] Client #11 connected from 127.0.0.1:38696
+[09:11:44.900] Connected clients (11): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 (not logged in) #11 (not logged in)
+[09:11:44.900] Client #10: AUTH S1010 accepted (Jabari)
+[09:11:44.901] Client #12 connected from 127.0.0.1:38680
+[09:11:44.901] Connected clients (12): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 (not logged in) #11 (not logged in) #12 (not logged in)
+[09:11:44.901] Connected clients (12): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 S1010 #11 (not logged in) #12 (not logged in)
+[09:11:44.901] Client #12: AUTH S1011 accepted (Kemi)
+[09:11:44.901] Client #11: AUTH S1012 accepted (Lindiwe)
+[09:11:44.901] Connected clients (12): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 S1010 #11 (not logged in) #12 S1011
+[09:11:44.901] Connected clients (12): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #8 S1007 #9 S1009 #10 S1010 #11 S1012 #12 S1011
+[09:11:44.912] Client #11: REGISTER S1012 -> 103 Research Conference OK (place 1 of 6)
+[09:11:44.922] Client #1: REGISTER S1001 -> 103 Research Conference OK (place 2 of 6)
+[09:11:44.932] Client #10: REGISTER S1010 -> 103 Research Conference OK (place 3 of 6)
+[09:11:44.943] Client #12: REGISTER S1011 -> 103 Research Conference OK (place 4 of 6)
+[09:11:44.953] Client #4: REGISTER S1003 -> 103 Research Conference OK (place 5 of 6)
+[09:11:44.964] Client #3: REGISTER S1005 -> 103 Research Conference OK (place 6 of 6)
+[09:11:44.964] Client #5: REGISTER S1004 -> 103 REJECTED (full, 6/6)
+[09:11:44.964] Client #2: REGISTER S1006 -> 103 REJECTED (full, 6/6)
+[09:11:44.964] Client #6: REGISTER S1002 -> 103 REJECTED (full, 6/6)
+[09:11:44.964] Client #9: REGISTER S1009 -> 103 REJECTED (full, 6/6)
+[09:11:44.965] Client #7: REGISTER S1008 -> 103 REJECTED (full, 6/6)
+[09:11:44.965] Client #8: REGISTER S1007 -> 103 REJECTED (full, 6/6)
+[09:11:44.965] Client #8 (S1007) logged out (QUIT)
+[09:11:44.965] Connected clients (11): #1 S1001 #2 S1006 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010 #11 S1012 #12 S1011
+[09:11:44.966] Client #2 (S1006) logged out (QUIT)
+[09:11:44.966] Connected clients (10): #1 S1001 #3 S1005 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010 #11 S1012 #12 S1011
+[09:11:44.966] Client #3 (S1005) logged out (QUIT)
+[09:11:44.966] Connected clients (9): #1 S1001 #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010 #11 S1012 #12 S1011
+[09:11:44.966] Client #13 connected from 127.0.0.1:38698
+[09:11:44.966] Connected clients (10): #1 S1001 #13 (not logged in) #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010 #11 S1012 #12 S1011
+[09:11:44.967] Client #12 (S1011) logged out (QUIT)
+[09:11:44.967] Connected clients (9): #1 S1001 #13 (not logged in) #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010 #11 S1012
+[09:11:44.967] Client #11 (S1012) logged out (QUIT)
+[09:11:44.967] Connected clients (8): #1 S1001 #13 (not logged in) #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009 #10 S1010
+[09:11:44.968] Client #10 (S1010) logged out (QUIT)
+[09:11:44.968] Connected clients (7): #1 S1001 #13 (not logged in) #4 S1003 #5 S1004 #6 S1002 #7 S1008 #9 S1009
+[09:11:44.968] Client #4 (S1003) logged out (QUIT)
+[09:11:44.968] Connected clients (6): #1 S1001 #13 (not logged in) #5 S1004 #6 S1002 #7 S1008 #9 S1009
+[09:11:44.968] Client #6 (S1002) logged out (QUIT)
+[09:11:44.968] Connected clients (5): #1 S1001 #13 (not logged in) #5 S1004 #7 S1008 #9 S1009
+[09:11:44.968] Client #1 (S1001) logged out (QUIT)
+[09:11:44.969] Connected clients (4): #13 (not logged in) #5 S1004 #7 S1008 #9 S1009
+[09:11:44.969] Client #9 (S1009) logged out (QUIT)
+[09:11:44.969] Connected clients (3): #13 (not logged in) #5 S1004 #7 S1008
+[09:11:44.969] Client #7 (S1008) logged out (QUIT)
+[09:11:44.969] Connected clients (2): #13 (not logged in) #5 S1004
+[09:11:44.969] Client #5 (S1004) logged out (QUIT)
+[09:11:44.969] Connected clients (1): #13 (not logged in)
+[09:11:44.970] Client #13: AUTH S1001 accepted (Amina)
+[09:11:44.970] Connected clients (1): #13 S1001
+[09:11:44.970] Client #13 (S1001) logged out (QUIT)
+[09:11:44.970] Connected clients (0): none
+[09:11:44.975] Client #14 connected from 127.0.0.1:38714
+[09:11:44.975] Connected clients (1): #14 (not logged in)
+[09:11:44.975] Client #15 connected from 127.0.0.1:38718
+[09:11:44.975] Connected clients (2): #14 (not logged in) #15 (not logged in)
+[09:11:44.975] Client #14: AUTH S1005 accepted (Esi)
+[09:11:44.976] Connected clients (2): #14 S1005 #15 (not logged in)
+[09:11:44.976] Client #16 connected from 127.0.0.1:38722
+[09:11:44.976] Connected clients (3): #14 S1005 #15 (not logged in) #16 (not logged in)
+[09:11:44.976] Client #15: AUTH S1004 accepted (David)
+[09:11:44.976] Connected clients (3): #14 S1005 #15 S1004 #16 (not logged in)
+[09:11:44.976] Client #17 connected from 127.0.0.1:38728
+[09:11:44.976] Connected clients (4): #14 S1005 #15 S1004 #16 (not logged in) #17 (not logged in)
+[09:11:44.976] Client #16: AUTH S1003 accepted (Chipo)
+[09:11:44.976] Connected clients (4): #14 S1005 #15 S1004 #16 S1003 #17 (not logged in)
+[09:11:44.976] Client #18 connected from 127.0.0.1:38736
+[09:11:44.976] Connected clients (5): #14 S1005 #15 S1004 #16 S1003 #17 (not logged in) #18 (not logged in)
+[09:11:44.977] Client #17: AUTH S1008 accepted (Hassan)
+[09:11:44.977] Connected clients (5): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 (not logged in)
+[09:11:44.977] Client #19 connected from 127.0.0.1:38738
+[09:11:44.977] Connected clients (6): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 (not logged in) #19 (not logged in)
+[09:11:44.977] Client #18: AUTH S1006 accepted (Farai)
+[09:11:44.977] Connected clients (6): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 (not logged in)
+[09:11:44.977] Client #20 connected from 127.0.0.1:38746
+[09:11:44.977] Client #19: AUTH S1007 accepted (Grace)
+[09:11:44.977] Connected clients (7): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 (not logged in) #20 (not logged in)
+[09:11:44.978] Connected clients (7): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 S1007 #20 (not logged in)
+[09:11:44.978] Client #21 connected from 127.0.0.1:38744
+[09:11:44.978] Connected clients (8): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 S1007 #20 (not logged in) #21 (not logged in)
+[09:11:44.978] Client #20: AUTH S1009 accepted (Imani)
+[09:11:44.978] Connected clients (8): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 S1007 #20 S1009 #21 (not logged in)
+[09:11:44.978] Client #21: AUTH S1010 accepted (Jabari)
+[09:11:44.978] Connected clients (8): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #19 S1007 #20 S1009 #21 S1010
+[09:11:44.989] Client #14: REGISTER S1005 -> 102 Cybersecurity Seminar OK (place 1 of 4)
+[09:11:44.999] Client #15: REGISTER S1004 -> 102 Cybersecurity Seminar OK (place 2 of 4)
+[09:11:45.009] Client #18: REGISTER S1006 -> 102 Cybersecurity Seminar OK (place 3 of 4)
+[09:11:45.019] Client #20: REGISTER S1009 -> 102 Cybersecurity Seminar OK (place 4 of 4)
+[09:11:45.020] Client #16: REGISTER S1003 -> 102 REJECTED (full, 4/4)
+[09:11:45.020] Client #19: REGISTER S1007 -> 102 REJECTED (full, 4/4)
+[09:11:45.020] Client #21: REGISTER S1010 -> 102 REJECTED (full, 4/4)
+[09:11:45.020] Client #17: REGISTER S1008 -> 102 REJECTED (full, 4/4)
+[09:11:45.020] Client #19 (S1007) logged out (QUIT)
+[09:11:45.021] Connected clients (7): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #20 S1009 #21 S1010
+[09:11:45.021] Client #20 (S1009) logged out (QUIT)
+[09:11:45.021] Connected clients (6): #14 S1005 #15 S1004 #16 S1003 #17 S1008 #18 S1006 #21 S1010
+[09:11:45.021] Client #17 (S1008) logged out (QUIT)
+[09:11:45.021] Connected clients (5): #14 S1005 #15 S1004 #16 S1003 #18 S1006 #21 S1010
+[09:11:45.021] Client #18 (S1006) logged out (QUIT)
+[09:11:45.021] Connected clients (4): #14 S1005 #15 S1004 #16 S1003 #21 S1010
+[09:11:45.021] Client #16 (S1003) logged out (QUIT)
+[09:11:45.021] Connected clients (3): #14 S1005 #15 S1004 #21 S1010
+[09:11:45.022] Client #15 (S1004) logged out (QUIT)
+[09:11:45.022] Connected clients (2): #14 S1005 #21 S1010
+[09:11:45.022] Client #14 (S1005) logged out (QUIT)
+[09:11:45.022] Connected clients (1): #21 S1010
+[09:11:45.022] Client #21 (S1010) logged out (QUIT)
+[09:11:45.022] Connected clients (0): none
+[09:11:45.022] Client #22 connected from 127.0.0.1:38756
+[09:11:45.022] Connected clients (1): #22 (not logged in)
+[09:11:45.023] Client #22: AUTH S1001 accepted (Amina)
+[09:11:45.023] Connected clients (1): #22 S1001
+[09:11:45.023] Client #22 (S1001) logged out (QUIT)
+[09:11:45.023] Connected clients (0): none
+[09:11:45.028] Client #23 connected from 127.0.0.1:38768
+[09:11:45.028] Connected clients (1): #23 (not logged in)
+[09:11:45.028] Client #24 connected from 127.0.0.1:38782
+[09:11:45.028] Connected clients (2): #23 (not logged in) #24 (not logged in)
+[09:11:45.029] Client #23: AUTH S1010 accepted (Jabari)
+[09:11:45.029] Client #25 connected from 127.0.0.1:38788
+[09:11:45.029] Connected clients (3): #23 (not logged in) #24 (not logged in) #25 (not logged in)
+[09:11:45.029] Client #26 connected from 127.0.0.1:38784
+[09:11:45.029] Connected clients (4): #23 (not logged in) #24 (not logged in) #25 (not logged in) #26 (not logged in)
+[09:11:45.029] Connected clients (4): #23 S1010 #24 (not logged in) #25 (not logged in) #26 (not logged in)
+[09:11:45.030] Client #27 connected from 127.0.0.1:38792
+[09:11:45.030] Client #25: AUTH S1010 accepted (Jabari)
+[09:11:45.030] Client #26: AUTH S1010 accepted (Jabari)
+[09:11:45.030] Connected clients (5): #23 S1010 #24 (not logged in) #25 (not logged in) #26 (not logged in) #27 (not logged in)
+[09:11:45.030] Client #24: AUTH S1010 accepted (Jabari)
+[09:11:45.030] Connected clients (5): #23 S1010 #24 (not logged in) #25 S1010 #26 (not logged in) #27 (not logged in)
+[09:11:45.030] Connected clients (5): #23 S1010 #24 (not logged in) #25 S1010 #26 S1010 #27 (not logged in)
+[09:11:45.030] Connected clients (5): #23 S1010 #24 S1010 #25 S1010 #26 S1010 #27 (not logged in)
+[09:11:45.030] Client #28 connected from 127.0.0.1:38802
+[09:11:45.030] Connected clients (6): #23 S1010 #24 S1010 #25 S1010 #26 S1010 #27 (not logged in) #28 (not logged in)
+[09:11:45.030] Client #27: AUTH S1010 accepted (Jabari)
+[09:11:45.031] Connected clients (6): #23 S1010 #24 S1010 #25 S1010 #26 S1010 #27 S1010 #28 (not logged in)
+[09:11:45.031] Client #28: AUTH S1010 accepted (Jabari)
+[09:11:45.031] Connected clients (6): #23 S1010 #24 S1010 #25 S1010 #26 S1010 #27 S1010 #28 S1010
+[09:11:45.041] Client #26: REGISTER S1010 -> 101 AI Workshop OK (place 1 of 5)
+[09:11:45.041] Client #27: REGISTER S1010 -> 101 REJECTED (already registered)
+[09:11:45.041] Client #25: REGISTER S1010 -> 101 REJECTED (already registered)
+[09:11:45.041] Client #28: REGISTER S1010 -> 101 REJECTED (already registered)
+[09:11:45.042] Client #23: REGISTER S1010 -> 101 REJECTED (already registered)
+[09:11:45.042] Client #24: REGISTER S1010 -> 101 REJECTED (already registered)
+[09:11:45.042] Client #24 (S1010) logged out (QUIT)
+[09:11:45.042] Connected clients (5): #23 S1010 #25 S1010 #26 S1010 #27 S1010 #28 S1010
+[09:11:45.042] Client #26 (S1010) logged out (QUIT)
+[09:11:45.042] Connected clients (4): #23 S1010 #25 S1010 #27 S1010 #28 S1010
+[09:11:45.042] Client #27 (S1010) logged out (QUIT)
+[09:11:45.042] Connected clients (3): #23 S1010 #25 S1010 #28 S1010
+[09:11:45.043] Client #23 (S1010) logged out (QUIT)
+[09:11:45.043] Connected clients (2): #25 S1010 #28 S1010
+[09:11:45.043] Client #25 (S1010) logged out (QUIT)
+[09:11:45.043] Connected clients (1): #28 S1010
+[09:11:45.043] Client #28 (S1010) logged out (QUIT)
+[09:11:45.043] Connected clients (0): none
+[09:11:45.043] Client #29 connected from 127.0.0.1:38806
+[09:11:45.043] Connected clients (1): #29 (not logged in)
+[09:11:45.044] Client #29: AUTH S1001 accepted (Amina)
+[09:11:45.044] Connected clients (1): #29 S1001
+[09:11:45.045] Client #29 (S1001) logged out (QUIT)
+[09:11:45.045] Connected clients (0): none
+[09:11:45.049] Client #30 connected from 127.0.0.1:38822
+[09:11:45.049] Connected clients (1): #30 (not logged in)
+[09:11:45.049] Client #30: AUTH S1011 accepted (Kemi)
+[09:11:45.049] Connected clients (1): #30 S1011
+[09:11:45.554] Client #30 (S1011) disconnected UNEXPECTEDLY (connection closed without QUIT)
+[09:11:45.555] Connected clients (0): none
+[09:12:05.060] Client #31 connected from 127.0.0.1:42528
+[09:12:05.060] Connected clients (1): #31 (not logged in)
+[09:12:05.061] Client #31: AUTH S1012 accepted (Lindiwe)
+[09:12:05.061] Connected clients (1): #31 S1012
+[09:12:05.565] Shutting down: notifying 1 connected client(s)
+[09:12:05.566] Client #31 (S1012) disconnected (server shutdown)
+[09:12:05.566] Connected clients (0): none
+[09:12:05.566] Final registrations:
+[09:12:05.566]   101 AI Workshop            1/5: S1010
+[09:12:05.566]   102 Cybersecurity Seminar  4/4: S1005 S1004 S1006 S1009
+[09:12:05.566]   103 Research Conference    6/6: S1012 S1001 S1010 S1011 S1003 S1005
+[09:12:05.566] Server stopped after serving 31 connection(s)
