@@ -1,0 +1,20 @@
+$ ./program; echo "exit status: $?"
+===== Simple Bank Transaction Processor =====
+Opening balance: 1500.00
+
+ID     Type            Amount     Balance  Status
+1001   Deposit        2500.00     4000.00  OK
+1002   Withdrawal      800.00     3200.00  OK
+1003   Deposit        1200.50     4400.50  OK
+1004   Withdrawal      300.25     4100.25  OK
+1005   Withdrawal     5000.00     4100.25  REJECTED (insufficient funds)
+1006   Deposit         750.00     4850.25  OK
+
+---------------- Summary ----------------
+Transactions processed : 6
+Total deposits         :    4450.50
+Total withdrawals      :    1100.25
+Rejected withdrawals   : 1
+Final account balance  :    4850.25
+exit status: 0
+

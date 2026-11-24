@@ -1,0 +1,36 @@
+$ nm program
+nm: program: no symbols
+
+$ nm -n program_debug | grep -E ' (T|t|D|B|b|r) '
+0000000000001000 T _init
+00000000000010e0 T _start
+0000000000001110 t deregister_tm_clones
+0000000000001140 t register_tm_clones
+0000000000001180 t __do_global_dtors_aux
+00000000000011c0 t frame_dummy
+00000000000011c9 T create_transactions
+00000000000012cb T process_transactions
+0000000000001532 T print_summary
+00000000000015e8 T main
+00000000000016a0 T _fini
+0000000000002220 r amounts.1
+0000000000002250 r types.0
+0000000000002258 r __GNU_EH_FRAME_HDR
+00000000000023b0 r __FRAME_END__
+00000000000023e8 r __abi_tag
+0000000000004000 D __data_start
+0000000000004008 D __dso_handle
+0000000000004010 D account_balance
+0000000000004018 D _edata
+0000000000004018 D __TMC_END__
+0000000000004020 B __bss_start
+0000000000004020 B stderr@GLIBC_2.2.5
+0000000000004028 b completed.0
+0000000000004030 B total_deposits
+0000000000004038 B total_withdrawals
+0000000000004040 B rejected_count
+0000000000004048 B _end
+
+$ objcopy -O binary --only-section=.text program evidence/.text_a && objcopy -O binary --only-section=.text program_debug evidence/.text_b && cmp evidence/.text_a evidence/.text_b && echo 'the .text sections of program and program_debug are byte-for-byte identical'; rm -f evidence/.text_a evidence/.text_b
+the .text sections of program and program_debug are byte-for-byte identical
+

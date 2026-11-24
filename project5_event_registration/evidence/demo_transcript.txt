@@ -1,0 +1,676 @@
+
+==================================================================
+Server A: port 9101, registrations saved in evidence/registrations.csv
+==================================================================
+$ ./server -p 9101 -f evidence/registrations.csv        (server started, log: evidence/server_A.log)
+
+==================================================================
+Scenarios 1-4 and 6: failed login, successful login, event list, registration, duplicate
+==================================================================
+$ printf 'S9999\nS1001\n2\n101\n2\n101\n2\n999\n3\n4\n' | ./client 127.0.0.1 9101
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S9999
+Authentication failed: 'S9999' is not a registered student ID. 2 attempt(s) left.
+Enter your student ID: S1001
+Authentication successful. Welcome, Amina (S1001)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           0            5  OPEN
+  102  Cybersecurity Seminar           4           0            4  OPEN
+  103  Research Conference             6           0            6  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 101
+Registration successful: you have place 1 of 5 at 101 AI Workshop.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 101
+Registration rejected: you are already registered for 101 AI Workshop.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 999
+Registration rejected: there is no event with ID 999.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 3
+You are registered for 1 event(s):
+  101 AI Workshop
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1001.
+[client exit status 0]
+--- server log ---
+[09:12:05.691] Client #1 connected from 127.0.0.1:41090
+[09:12:05.691] Connected clients (1): #1 (not logged in)
+[09:12:05.692] Client #1: AUTH 'S9999' REJECTED, not a registered student (2 attempt(s) left)
+[09:12:05.692] Client #1: AUTH S1001 accepted (Amina)
+[09:12:05.692] Connected clients (1): #1 S1001
+[09:12:05.692] Client #1: REGISTER S1001 -> 101 AI Workshop OK (place 1 of 5)
+[09:12:05.692] Client #1: REGISTER S1001 -> 101 REJECTED (already registered)
+[09:12:05.692] Client #1: REGISTER S1001 -> 999 REJECTED (no such event)
+[09:12:05.733] Client #1 (S1001) logged out (QUIT)
+[09:12:05.733] Connected clients (0): none
+
+==================================================================
+Scenario 5: registering for an event that is already full (102 has 4 places)
+==================================================================
+Four students fill event 102 one after another:
+  S1002: Registration successful: you have place 1 of 4 at 102 Cybersecurity Seminar.
+  S1003: Registration successful: you have place 2 of 4 at 102 Cybersecurity Seminar.
+  S1004: Registration successful: you have place 3 of 4 at 102 Cybersecurity Seminar.
+  S1005: Registration successful: you have place 4 of 4 at 102 Cybersecurity Seminar.
+A fifth student tries to register for event 102:
+$ printf 'S1006\n2\n102\n4\n' | ./client 127.0.0.1 9101
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S1006
+Authentication successful. Welcome, Farai (S1006)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           1            4  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           0            6  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 102
+Registration rejected: 102 Cybersecurity Seminar is full (4 of 4 places taken).
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1006.
+[client exit status 0]
+--- server log ---
+[09:12:05.787] Client #2 connected from 127.0.0.1:41098
+[09:12:05.787] Connected clients (1): #2 (not logged in)
+[09:12:05.787] Client #2: AUTH S1002 accepted (Brian)
+[09:12:05.787] Connected clients (1): #2 S1002
+[09:12:05.787] Client #2: REGISTER S1002 -> 102 Cybersecurity Seminar OK (place 1 of 4)
+[09:12:05.787] Client #2 (S1002) logged out (QUIT)
+[09:12:05.787] Connected clients (0): none
+[09:12:05.792] Client #3 connected from 127.0.0.1:41112
+[09:12:05.792] Connected clients (1): #3 (not logged in)
+[09:12:05.793] Client #3: AUTH S1003 accepted (Chipo)
+[09:12:05.793] Connected clients (1): #3 S1003
+[09:12:05.793] Client #3: REGISTER S1003 -> 102 Cybersecurity Seminar OK (place 2 of 4)
+[09:12:05.793] Client #3 (S1003) logged out (QUIT)
+[09:12:05.793] Connected clients (0): none
+[09:12:05.798] Client #4 connected from 127.0.0.1:41124
+[09:12:05.798] Connected clients (1): #4 (not logged in)
+[09:12:05.798] Client #4: AUTH S1004 accepted (David)
+[09:12:05.798] Connected clients (1): #4 S1004
+[09:12:05.798] Client #4: REGISTER S1004 -> 102 Cybersecurity Seminar OK (place 3 of 4)
+[09:12:05.798] Client #4 (S1004) logged out (QUIT)
+[09:12:05.798] Connected clients (0): none
+[09:12:05.803] Client #5 connected from 127.0.0.1:41132
+[09:12:05.803] Connected clients (1): #5 (not logged in)
+[09:12:05.804] Client #5: AUTH S1005 accepted (Esi)
+[09:12:05.804] Connected clients (1): #5 S1005
+[09:12:05.804] Client #5: REGISTER S1005 -> 102 Cybersecurity Seminar OK (place 4 of 4)
+[09:12:05.804] Client #5 (S1005) logged out (QUIT)
+[09:12:05.804] Connected clients (0): none
+[09:12:05.819] Client #6 connected from 127.0.0.1:41138
+[09:12:05.820] Connected clients (1): #6 (not logged in)
+[09:12:05.820] Client #6: AUTH S1006 accepted (Farai)
+[09:12:05.820] Connected clients (1): #6 S1006
+[09:12:05.820] Client #6: REGISTER S1006 -> 102 REJECTED (full, 4/4)
+[09:12:05.820] Client #6 (S1006) logged out (QUIT)
+[09:12:05.820] Connected clients (0): none
+
+==================================================================
+Scenario 7: five clients connected at the same time
+==================================================================
+Five client processes log in, keep their connections open for 2 s, then register for event 103:
+  S1007: Registration successful: you have place 2 of 6 at 103 Research Conference. Registration session closed. Goodbye, S1007. 
+  S1008: Registration successful: you have place 1 of 6 at 103 Research Conference. Registration session closed. Goodbye, S1008. 
+  S1009: Registration successful: you have place 3 of 6 at 103 Research Conference. Registration session closed. Goodbye, S1009. 
+  S1010: Registration successful: you have place 5 of 6 at 103 Research Conference. Registration session closed. Goodbye, S1010. 
+  S1011: Registration successful: you have place 4 of 6 at 103 Research Conference. Registration session closed. Goodbye, S1011. 
+--- server log ---
+[09:12:05.868] Client #7 connected from 127.0.0.1:41144
+[09:12:05.868] Connected clients (1): #7 (not logged in)
+[09:12:05.868] Client #8 connected from 127.0.0.1:41156
+[09:12:05.868] Connected clients (2): #7 (not logged in) #8 (not logged in)
+[09:12:05.869] Client #7: AUTH S1007 accepted (Grace)
+[09:12:05.869] Connected clients (2): #7 S1007 #8 (not logged in)
+[09:12:05.869] Client #8: AUTH S1008 accepted (Hassan)
+[09:12:05.869] Connected clients (2): #7 S1007 #8 S1008
+[09:12:05.869] Client #9 connected from 127.0.0.1:41168
+[09:12:05.869] Connected clients (3): #7 S1007 #8 S1008 #9 (not logged in)
+[09:12:05.869] Client #9: AUTH S1009 accepted (Imani)
+[09:12:05.869] Client #10 connected from 127.0.0.1:41172
+[09:12:05.869] Connected clients (4): #7 S1007 #8 S1008 #9 (not logged in) #10 (not logged in)
+[09:12:05.869] Connected clients (4): #7 S1007 #8 S1008 #9 S1009 #10 (not logged in)
+[09:12:05.870] Client #10: AUTH S1010 accepted (Jabari)
+[09:12:05.870] Connected clients (4): #7 S1007 #8 S1008 #9 S1009 #10 S1010
+[09:12:05.870] Client #11 connected from 127.0.0.1:41174
+[09:12:05.870] Connected clients (5): #7 S1007 #8 S1008 #9 S1009 #10 S1010 #11 (not logged in)
+[09:12:05.871] Client #11: AUTH S1011 accepted (Kemi)
+[09:12:05.871] Connected clients (5): #7 S1007 #8 S1008 #9 S1009 #10 S1010 #11 S1011
+[09:12:07.873] Client #8: REGISTER S1008 -> 103 Research Conference OK (place 1 of 6)
+[09:12:07.873] Client #7: REGISTER S1007 -> 103 Research Conference OK (place 2 of 6)
+[09:12:07.873] Client #8 (S1008) logged out (QUIT)
+[09:12:07.873] Connected clients (4): #7 S1007 #9 S1009 #10 S1010 #11 S1011
+[09:12:07.873] Client #7 (S1007) logged out (QUIT)
+[09:12:07.873] Connected clients (3): #9 S1009 #10 S1010 #11 S1011
+[09:12:07.874] Client #9: REGISTER S1009 -> 103 Research Conference OK (place 3 of 6)
+[09:12:07.874] Client #9 (S1009) logged out (QUIT)
+[09:12:07.874] Connected clients (2): #10 S1010 #11 S1011
+[09:12:07.874] Client #11: REGISTER S1011 -> 103 Research Conference OK (place 4 of 6)
+[09:12:07.874] Client #11 (S1011) logged out (QUIT)
+[09:12:07.874] Connected clients (1): #10 S1010
+[09:12:07.875] Client #10: REGISTER S1010 -> 103 Research Conference OK (place 5 of 6)
+[09:12:07.875] Client #10 (S1010) logged out (QUIT)
+[09:12:07.876] Connected clients (0): none
+Largest number of clients connected at once in this run: 5
+
+==================================================================
+Scenario 9: a client disconnects unexpectedly (killed with SIGKILL, no QUIT)
+==================================================================
+S1012 logs in, registers for 101 and is then killed while connected:
+$ (printf 'S1012\n2\n101\n'; sleep 30) | ./client 127.0.0.1 9101 &
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S1012
+Authentication successful. Welcome, Lindiwe (S1012)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           1            4  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           5            1  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 2
+Enter the ID of the event to register for: 101
+Registration successful: you have place 2 of 5 at 101 AI Workshop.
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 
+$ kill -KILL <client pid>        (the client dies without sending QUIT)
+The server keeps serving other students, and S1012's registration is kept:
+$ printf 'S1001\n1\n4\n' | ./client 127.0.0.1 9101
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S1001
+Authentication successful. Welcome, Amina (S1001)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           2            3  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           5            1  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 1
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           2            3  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           5            1  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1001.
+[client exit status 0]
+--- server log ---
+[09:12:08.002] Client #12 connected from 127.0.0.1:41188
+[09:12:08.002] Connected clients (1): #12 (not logged in)
+[09:12:08.002] Client #12: AUTH S1012 accepted (Lindiwe)
+[09:12:08.002] Connected clients (1): #12 S1012
+[09:12:08.002] Client #12: REGISTER S1012 -> 101 AI Workshop OK (place 2 of 5)
+[09:12:09.006] Client #12 (S1012) disconnected UNEXPECTEDLY (connection closed without QUIT)
+[09:12:09.006] Connected clients (0): none
+[09:12:38.347] Client #13 connected from 127.0.0.1:58058
+[09:12:38.347] Connected clients (1): #13 (not logged in)
+[09:12:38.348] Client #13: AUTH S1001 accepted (Amina)
+[09:12:38.348] Connected clients (1): #13 S1001
+[09:12:38.348] Client #13 (S1001) logged out (QUIT)
+[09:12:38.348] Connected clients (0): none
+
+==================================================================
+Extra: commands sent before logging in are refused (raw TCP with nc)
+==================================================================
+$ printf 'LIST\nREGISTER 101\nMYEVENTS\nHELLO\nQUIT\n' | nc 127.0.0.1 9101
+220 WELCOME University Event Registration Server
+403 NOT_AUTHENTICATED log in first with AUTH <student_id>
+403 NOT_AUTHENTICATED log in first with AUTH <student_id>
+403 NOT_AUTHENTICATED log in first with AUTH <student_id>
+400 BAD_REQUEST unknown command 'HELLO'
+221 BYE guest
+--- server log ---
+[09:12:38.425] Client #14 connected from 127.0.0.1:58066
+[09:12:38.425] Connected clients (1): #14 (not logged in)
+[09:12:38.426] Client #14: LIST refused, not authenticated
+[09:12:38.426] Client #14: REGISTER refused, not authenticated
+[09:12:38.426] Client #14: MYEVENTS refused, not authenticated
+[09:12:38.426] Client #14 (not logged in) logged out (QUIT)
+[09:12:38.426] Connected clients (0): none
+
+==================================================================
+Extra: three wrong student IDs end the session
+==================================================================
+$ printf 'X1\nX2\nX3\n' | ./client 127.0.0.1 9101
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: X1
+Authentication failed: 'X1' is not a registered student ID. 2 attempt(s) left.
+Enter your student ID: X2
+Authentication failed: 'X2' is not a registered student ID. 1 attempt(s) left.
+Enter your student ID: X3
+Authentication failed: too many unsuccessful attempts. The server closed the connection.
+Registration session closed.
+[client exit status 1]
+--- server log ---
+[09:12:38.471] Client #15 connected from 127.0.0.1:58080
+[09:12:38.471] Connected clients (1): #15 (not logged in)
+[09:12:38.471] Client #15: AUTH 'X1' REJECTED, not a registered student (2 attempt(s) left)
+[09:12:38.471] Client #15: AUTH 'X2' REJECTED, not a registered student (1 attempt(s) left)
+[09:12:38.471] Client #15: AUTH 'X3' REJECTED, not a registered student (0 attempt(s) left)
+[09:12:38.471] Client #15 (not logged in) disconnected after too many failed logins
+[09:12:38.471] Connected clients (0): none
+
+==================================================================
+Extra: graceful server shutdown (Ctrl+C) with the final registration records
+==================================================================
+--- server log ---
+[09:12:38.514] Shutting down: notifying 0 connected client(s)
+[09:12:38.515] Final registrations:
+[09:12:38.515]   101 AI Workshop            2/5: S1001 S1012
+[09:12:38.515]   102 Cybersecurity Seminar  4/4: S1002 S1003 S1004 S1005
+[09:12:38.515]   103 Research Conference    5/6: S1008 S1007 S1009 S1011 S1010
+[09:12:38.515] Server stopped after serving 15 connection(s)
+
+==================================================================
+Extra: persistent storage - server A restarted with the same data file
+==================================================================
+$ cat evidence/registrations.csv
+101,S1001
+102,S1002
+102,S1003
+102,S1004
+102,S1005
+103,S1008
+103,S1007
+103,S1009
+103,S1011
+103,S1010
+101,S1012
+$ ./server -p 9101 -f evidence/registrations.csv        (server started, log: evidence/server_A_restart.log)
+[09:12:38.565] Loaded 11 saved registration(s) from evidence/registrations.csv
+$ printf 'S1001\n3\n4\n' | ./client 127.0.0.1 9101
+Connected to the University Event Registration Server at 127.0.0.1:9101
+Enter your student ID: S1001
+Authentication successful. Welcome, Amina (S1001)!
+
+Available university events:
+  ID   Event                    Capacity  Registered  Places left  Status
+  101  AI Workshop                     5           2            3  OPEN
+  102  Cybersecurity Seminar           4           4            0  FULL
+  103  Research Conference             6           5            1  OPEN
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 3
+You are registered for 1 event(s):
+  101 AI Workshop
+
+Menu: 1) View events  2) Register for an event  3) My registrations  4) Exit
+Choose an option [1-4]: 4
+Registration session closed. Goodbye, S1001.
+[client exit status 0]
+--- server log ---
+[09:12:38.592] Client #1 connected from 127.0.0.1:58088
+[09:12:38.592] Connected clients (1): #1 (not logged in)
+[09:12:38.592] Client #1: AUTH S1001 accepted (Amina)
+[09:12:38.592] Connected clients (1): #1 S1001
+[09:12:38.633] Client #1 (S1001) logged out (QUIT)
+[09:12:38.633] Connected clients (0): none
+
+==================================================================
+Scenario 8: simultaneous registrations never exceed the capacity
+==================================================================
+$ ./server -p 9102 -d 30        (server started, log: evidence/server_B.log)
+-d 30 makes every registration pause 30 ms INSIDE the critical section, so the
+requests really overlap. 10 students send REGISTER 103 (capacity 6) at the same moment:
+$ ./race_test -p 9102 -e 103 -n 10
+race_test: 10 simultaneous clients register for event 103 at the same moment
+  client  1  S1001  -> 201 REGISTERED 103 3 6 Research Conference
+  client  2  S1002  -> 201 REGISTERED 103 6 6 Research Conference
+  client  3  S1003  -> 410 FULL 103 6 6 Research Conference
+  client  4  S1004  -> 201 REGISTERED 103 4 6 Research Conference
+  client  5  S1005  -> 201 REGISTERED 103 2 6 Research Conference
+  client  6  S1006  -> 410 FULL 103 6 6 Research Conference
+  client  7  S1007  -> 201 REGISTERED 103 1 6 Research Conference
+  client  8  S1008  -> 410 FULL 103 6 6 Research Conference
+  client  9  S1009  -> 410 FULL 103 6 6 Research Conference
+  client 10  S1010  -> 201 REGISTERED 103 5 6 Research Conference
+Result: 6 registered, 4 rejected as full, 0 rejected as duplicate, 0 other
+Event 103 now has 6/6 registered: capacity respected
+
+The SAME student from 5 sessions at once (S1004, event 101):
+$ ./race_test -p 9102 -e 101 -n 5 -S -s 3
+race_test: 5 simultaneous clients register for event 101 at the same moment (all as the SAME student)
+  client  1  S1004  -> 409 DUPLICATE 101 AI Workshop
+  client  2  S1004  -> 409 DUPLICATE 101 AI Workshop
+  client  3  S1004  -> 409 DUPLICATE 101 AI Workshop
+  client  4  S1004  -> 409 DUPLICATE 101 AI Workshop
+  client  5  S1004  -> 201 REGISTERED 101 1 5 AI Workshop
+Result: 1 registered, 0 rejected as full, 4 rejected as duplicate, 0 other
+Event 101 now has 1/5 registered: capacity respected
+--- server log ---
+[09:12:38.716] Client #1 connected from 127.0.0.1:48968
+[09:12:38.716] Connected clients (1): #1 (not logged in)
+[09:12:38.717] Client #2 connected from 127.0.0.1:48974
+[09:12:38.717] Connected clients (2): #1 (not logged in) #2 (not logged in)
+[09:12:38.717] Client #3 connected from 127.0.0.1:48988
+[09:12:38.717] Connected clients (3): #1 (not logged in) #2 (not logged in) #3 (not logged in)
+[09:12:38.717] Client #4 connected from 127.0.0.1:48994
+[09:12:38.717] Connected clients (4): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in)
+[09:12:38.717] Client #5 connected from 127.0.0.1:48998
+[09:12:38.717] Connected clients (5): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in)
+[09:12:38.717] Client #1: AUTH S1001 accepted (Amina)
+[09:12:38.717] Client #2: AUTH S1002 accepted (Brian)
+[09:12:38.717] Client #6 connected from 127.0.0.1:49012
+[09:12:38.717] Connected clients (6): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in)
+[09:12:38.717] Client #7 connected from 127.0.0.1:49028
+[09:12:38.717] Client #3: AUTH S1007 accepted (Grace)
+[09:12:38.717] Connected clients (7): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in)
+[09:12:38.717] Client #8 connected from 127.0.0.1:49010
+[09:12:38.717] Connected clients (8): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in) #8 (not logged in)
+[09:12:38.717] Connected clients (8): #1 (not logged in) #2 S1002 #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in) #8 (not logged in)
+[09:12:38.717] Connected clients (8): #1 (not logged in) #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in) #8 (not logged in)
+[09:12:38.717] Client #6: AUTH S1003 accepted (Chipo)
+[09:12:38.717] Connected clients (8): #1 (not logged in) #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 S1003 #7 (not logged in) #8 (not logged in)
+[09:12:38.717] Connected clients (8): #1 S1001 #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 S1003 #7 (not logged in) #8 (not logged in)
+[09:12:38.717] Client #5: AUTH S1006 accepted (Farai)
+[09:12:38.717] Client #7: AUTH S1008 accepted (Hassan)
+[09:12:38.718] Client #9 connected from 127.0.0.1:49008
+[09:12:38.718] Connected clients (9): #1 S1001 #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 S1003 #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:12:38.717] Client #4: AUTH S1010 accepted (Jabari)
+[09:12:38.718] Client #10 connected from 127.0.0.1:49014
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 S1003 #7 (not logged in) #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 (not logged in) #5 (not logged in) #6 S1003 #7 S1008 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 (not logged in) #6 S1003 #7 S1008 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #6 S1003 #7 S1008 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:38.718] Client #8: AUTH S1004 accepted (David)
+[09:12:38.718] Client #9: AUTH S1009 accepted (Imani)
+[09:12:38.718] Client #10: AUTH S1005 accepted (Esi)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #6 S1003 #7 S1008 #8 S1004 #9 (not logged in) #10 (not logged in)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #6 S1003 #7 S1008 #8 S1004 #9 S1009 #10 (not logged in)
+[09:12:38.718] Connected clients (10): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #6 S1003 #7 S1008 #8 S1004 #9 S1009 #10 S1005
+[09:12:38.748] Client #3: REGISTER S1007 -> 103 Research Conference OK (place 1 of 6)
+[09:12:38.779] Client #10: REGISTER S1005 -> 103 Research Conference OK (place 2 of 6)
+[09:12:38.809] Client #1: REGISTER S1001 -> 103 Research Conference OK (place 3 of 6)
+[09:12:38.840] Client #8: REGISTER S1004 -> 103 Research Conference OK (place 4 of 6)
+[09:12:38.870] Client #4: REGISTER S1010 -> 103 Research Conference OK (place 5 of 6)
+[09:12:38.900] Client #2: REGISTER S1002 -> 103 Research Conference OK (place 6 of 6)
+[09:12:38.901] Client #6: REGISTER S1003 -> 103 REJECTED (full, 6/6)
+[09:12:38.901] Client #5: REGISTER S1006 -> 103 REJECTED (full, 6/6)
+[09:12:38.901] Client #9: REGISTER S1009 -> 103 REJECTED (full, 6/6)
+[09:12:38.901] Client #7: REGISTER S1008 -> 103 REJECTED (full, 6/6)
+[09:12:38.901] Client #9 (S1009) logged out (QUIT)
+[09:12:38.901] Connected clients (9): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #6 S1003 #7 S1008 #8 S1004 #10 S1005
+[09:12:38.901] Client #6 (S1003) logged out (QUIT)
+[09:12:38.901] Connected clients (8): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #5 S1006 #7 S1008 #8 S1004 #10 S1005
+[09:12:38.901] Client #5 (S1006) logged out (QUIT)
+[09:12:38.902] Connected clients (7): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #7 S1008 #8 S1004 #10 S1005
+[09:12:38.902] Client #10 (S1005) logged out (QUIT)
+[09:12:38.902] Connected clients (6): #1 S1001 #2 S1002 #3 S1007 #4 S1010 #7 S1008 #8 S1004
+[09:12:38.902] Client #3 (S1007) logged out (QUIT)
+[09:12:38.902] Connected clients (5): #1 S1001 #2 S1002 #4 S1010 #7 S1008 #8 S1004
+[09:12:38.902] Client #1 (S1001) logged out (QUIT)
+[09:12:38.902] Connected clients (4): #2 S1002 #4 S1010 #7 S1008 #8 S1004
+[09:12:38.902] Client #8 (S1004) logged out (QUIT)
+[09:12:38.902] Connected clients (3): #2 S1002 #4 S1010 #7 S1008
+[09:12:38.903] Client #2 (S1002) logged out (QUIT)
+[09:12:38.903] Connected clients (2): #4 S1010 #7 S1008
+[09:12:38.903] Client #7 (S1008) logged out (QUIT)
+[09:12:38.903] Connected clients (1): #4 S1010
+[09:12:38.903] Client #4 (S1010) logged out (QUIT)
+[09:12:38.903] Connected clients (0): none
+[09:12:38.903] Client #11 connected from 127.0.0.1:60348
+[09:12:38.903] Connected clients (1): #11 (not logged in)
+[09:12:38.904] Client #11: AUTH S1001 accepted (Amina)
+[09:12:38.904] Connected clients (1): #11 S1001
+[09:12:38.904] Client #11 (S1001) logged out (QUIT)
+[09:12:38.904] Connected clients (0): none
+[09:12:38.932] Client #12 connected from 127.0.0.1:60360
+[09:12:38.932] Connected clients (1): #12 (not logged in)
+[09:12:38.932] Client #13 connected from 127.0.0.1:60376
+[09:12:38.932] Connected clients (2): #12 (not logged in) #13 (not logged in)
+[09:12:38.932] Client #14 connected from 127.0.0.1:60398
+[09:12:38.932] Connected clients (3): #12 (not logged in) #13 (not logged in) #14 (not logged in)
+[09:12:38.932] Client #15 connected from 127.0.0.1:60382
+[09:12:38.932] Connected clients (4): #12 (not logged in) #13 (not logged in) #14 (not logged in) #15 (not logged in)
+[09:12:38.932] Client #12: AUTH S1004 accepted (David)
+[09:12:38.932] Connected clients (4): #12 S1004 #13 (not logged in) #14 (not logged in) #15 (not logged in)
+[09:12:38.932] Client #16 connected from 127.0.0.1:60402
+[09:12:38.933] Connected clients (5): #12 S1004 #13 (not logged in) #14 (not logged in) #15 (not logged in) #16 (not logged in)
+[09:12:38.933] Client #13: AUTH S1004 accepted (David)
+[09:12:38.933] Connected clients (5): #12 S1004 #13 S1004 #14 (not logged in) #15 (not logged in) #16 (not logged in)
+[09:12:38.933] Client #15: AUTH S1004 accepted (David)
+[09:12:38.933] Client #14: AUTH S1004 accepted (David)
+[09:12:38.933] Connected clients (5): #12 S1004 #13 S1004 #14 (not logged in) #15 S1004 #16 (not logged in)
+[09:12:38.933] Connected clients (5): #12 S1004 #13 S1004 #14 S1004 #15 S1004 #16 (not logged in)
+[09:12:38.933] Client #16: AUTH S1004 accepted (David)
+[09:12:38.933] Connected clients (5): #12 S1004 #13 S1004 #14 S1004 #15 S1004 #16 S1004
+[09:12:38.963] Client #16: REGISTER S1004 -> 101 AI Workshop OK (place 1 of 5)
+[09:12:38.964] Client #14: REGISTER S1004 -> 101 REJECTED (already registered)
+[09:12:38.964] Client #15: REGISTER S1004 -> 101 REJECTED (already registered)
+[09:12:38.964] Client #12: REGISTER S1004 -> 101 REJECTED (already registered)
+[09:12:38.964] Client #13: REGISTER S1004 -> 101 REJECTED (already registered)
+[09:12:38.964] Client #13 (S1004) logged out (QUIT)
+[09:12:38.964] Connected clients (4): #12 S1004 #14 S1004 #15 S1004 #16 S1004
+[09:12:38.965] Client #16 (S1004) logged out (QUIT)
+[09:12:38.965] Connected clients (3): #12 S1004 #14 S1004 #15 S1004
+[09:12:38.965] Client #14 (S1004) logged out (QUIT)
+[09:12:38.965] Connected clients (2): #12 S1004 #15 S1004
+[09:12:38.965] Client #15 (S1004) logged out (QUIT)
+[09:12:38.965] Connected clients (1): #12 S1004
+[09:12:38.965] Client #12 (S1004) logged out (QUIT)
+[09:12:38.965] Connected clients (0): none
+[09:12:38.965] Client #17 connected from 127.0.0.1:60412
+[09:12:38.965] Connected clients (1): #17 (not logged in)
+[09:12:38.966] Client #17: AUTH S1001 accepted (Amina)
+[09:12:38.966] Connected clients (1): #17 S1001
+[09:12:38.966] Client #17 (S1001) logged out (QUIT)
+[09:12:38.966] Connected clients (0): none
+
+==================================================================
+Important case: two students try to take the LAST place at exactly the same time
+==================================================================
+Each trial uses a fresh server: 3 students fill event 102 (capacity 4), then two
+students are released together by a barrier and both send REGISTER 102.
+$ ./server -p 9111 -d 30        (server started, log: evidence/server_last_place_1.log)
+$ ./race_test -p 9111 -e 102 -n 3 -s 0      (fill 3 of the 4 places)
+$ ./race_test -p 9111 -e 102 -n 2 -s 5      (two students race for the last place)
+race_test: 2 simultaneous clients register for event 102 at the same moment
+  client  1  S1006  -> 410 FULL 102 4 4 Cybersecurity Seminar
+  client  2  S1007  -> 201 REGISTERED 102 4 4 Cybersecurity Seminar
+Result: 1 registered, 1 rejected as full, 0 rejected as duplicate, 0 other
+Event 102 now has 4/4 registered: capacity respected
+  trial  1: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9112 -d 30        (server started, log: tests/build/server_last_place_2.log)
+  trial  2: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9113 -d 30        (server started, log: tests/build/server_last_place_3.log)
+  trial  3: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9114 -d 30        (server started, log: tests/build/server_last_place_4.log)
+  trial  4: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9115 -d 30        (server started, log: tests/build/server_last_place_5.log)
+  trial  5: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9116 -d 30        (server started, log: tests/build/server_last_place_6.log)
+  trial  6: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9117 -d 30        (server started, log: tests/build/server_last_place_7.log)
+  trial  7: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9118 -d 30        (server started, log: tests/build/server_last_place_8.log)
+  trial  8: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9119 -d 30        (server started, log: tests/build/server_last_place_9.log)
+  trial  9: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9120 -d 30        (server started, log: tests/build/server_last_place_10.log)
+  trial 10: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9121 -d 30        (server started, log: tests/build/server_last_place_11.log)
+  trial 11: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9122 -d 30        (server started, log: tests/build/server_last_place_12.log)
+  trial 12: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9123 -d 30        (server started, log: tests/build/server_last_place_13.log)
+  trial 13: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9124 -d 30        (server started, log: tests/build/server_last_place_14.log)
+  trial 14: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9125 -d 30        (server started, log: tests/build/server_last_place_15.log)
+  trial 15: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9126 -d 30        (server started, log: tests/build/server_last_place_16.log)
+  trial 16: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9127 -d 30        (server started, log: tests/build/server_last_place_17.log)
+  trial 17: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9128 -d 30        (server started, log: tests/build/server_last_place_18.log)
+  trial 18: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9129 -d 30        (server started, log: tests/build/server_last_place_19.log)
+  trial 19: 1 of 2 students got the last place, event 102 now has 4/4
+$ ./server -p 9130 -d 30        (server started, log: tests/build/server_last_place_20.log)
+  trial 20: 1 of 2 students got the last place, event 102 now has 4/4
+Result: in 20 of 20 trials exactly one student got the last place.
+
+==================================================================
+Control experiment: the same server built WITHOUT the event locks (-DUNSAFE_NO_LOCK)
+==================================================================
+$ ./server_unsafe -p 9103 -d 30        (server started, log: evidence/server_C.log)
+$ ./race_test -p 9103 -e 103 -n 10
+race_test: 10 simultaneous clients register for event 103 at the same moment
+  client  1  S1001  -> 201 REGISTERED 103 2 6 Research Conference
+  client  2  S1002  -> 201 REGISTERED 103 3 6 Research Conference
+  client  3  S1003  -> 201 REGISTERED 103 7 6 Research Conference
+  client  4  S1004  -> 201 REGISTERED 103 1 6 Research Conference
+  client  5  S1005  -> 201 REGISTERED 103 3 6 Research Conference
+  client  6  S1006  -> 201 REGISTERED 103 2 6 Research Conference
+  client  7  S1007  -> 201 REGISTERED 103 2 6 Research Conference
+  client  8  S1008  -> 201 REGISTERED 103 6 6 Research Conference
+  client  9  S1009  -> 201 REGISTERED 103 4 6 Research Conference
+  client 10  S1010  -> 201 REGISTERED 103 5 6 Research Conference
+Result: 10 registered, 0 rejected as full, 0 rejected as duplicate, 0 other
+Event 103 now has 7/6 registered: capacity EXCEEDED (over-registration!)
+--- server log ---
+[09:12:42.553] Client #1 connected from 127.0.0.1:46008
+[09:12:42.553] Connected clients (1): #1 (not logged in)
+[09:12:42.553] Client #2 connected from 127.0.0.1:45996
+[09:12:42.553] Connected clients (2): #1 (not logged in) #2 (not logged in)
+[09:12:42.553] Client #3 connected from 127.0.0.1:46022
+[09:12:42.553] Connected clients (3): #1 (not logged in) #2 (not logged in) #3 (not logged in)
+[09:12:42.553] Client #4 connected from 127.0.0.1:46030
+[09:12:42.553] Connected clients (4): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in)
+[09:12:42.553] Client #5 connected from 127.0.0.1:46036
+[09:12:42.553] Connected clients (5): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in)
+[09:12:42.553] Client #6 connected from 127.0.0.1:46046
+[09:12:42.553] Connected clients (6): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in)
+[09:12:42.553] Client #2: AUTH S1002 accepted (Brian)
+[09:12:42.553] Client #7 connected from 127.0.0.1:46072
+[09:12:42.553] Connected clients (7): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in)
+[09:12:42.553] Client #1: AUTH S1001 accepted (Amina)
+[09:12:42.553] Client #4: AUTH S1003 accepted (Chipo)
+[09:12:42.553] Client #8 connected from 127.0.0.1:46058
+[09:12:42.553] Connected clients (8): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in) #8 (not logged in)
+[09:12:42.553] Client #9 connected from 127.0.0.1:46064
+[09:12:42.553] Connected clients (9): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 (not logged in) #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:12:42.553] Client #6: AUTH S1005 accepted (Esi)
+[09:12:42.553] Connected clients (9): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 (not logged in) #5 (not logged in) #6 S1005 #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:12:42.553] Connected clients (9): #1 (not logged in) #2 (not logged in) #3 (not logged in) #4 S1003 #5 (not logged in) #6 S1005 #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:12:42.553] Connected clients (9): #1 (not logged in) #2 S1002 #3 (not logged in) #4 S1003 #5 (not logged in) #6 S1005 #7 (not logged in) #8 (not logged in) #9 (not logged in)
+[09:12:42.553] Client #7: AUTH S1009 accepted (Imani)
+[09:12:42.553] Client #5: AUTH S1006 accepted (Farai)
+[09:12:42.553] Connected clients (9): #1 (not logged in) #2 S1002 #3 (not logged in) #4 S1003 #5 (not logged in) #6 S1005 #7 S1009 #8 (not logged in) #9 (not logged in)
+[09:12:42.553] Client #3: AUTH S1004 accepted (David)
+[09:12:42.554] Client #10 connected from 127.0.0.1:46074
+[09:12:42.554] Connected clients (10): #1 (not logged in) #2 S1002 #3 (not logged in) #4 S1003 #5 (not logged in) #6 S1005 #7 S1009 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 (not logged in) #4 S1003 #5 (not logged in) #6 S1005 #7 S1009 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 (not logged in) #4 S1003 #5 S1006 #6 S1005 #7 S1009 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:42.554] Client #9: AUTH S1007 accepted (Grace)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #6 S1005 #7 S1009 #8 (not logged in) #9 (not logged in) #10 (not logged in)
+[09:12:42.554] Client #8: AUTH S1008 accepted (Hassan)
+[09:12:42.554] Client #10: AUTH S1010 accepted (Jabari)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #6 S1005 #7 S1009 #8 (not logged in) #9 S1007 #10 (not logged in)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #6 S1005 #7 S1009 #8 S1008 #9 S1007 #10 (not logged in)
+[09:12:42.554] Connected clients (10): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #6 S1005 #7 S1009 #8 S1008 #9 S1007 #10 S1010
+[09:12:42.584] Client #3: REGISTER S1004 -> 103 Research Conference OK (place 1 of 6)
+[09:12:42.584] Client #9: REGISTER S1007 -> 103 Research Conference OK (place 2 of 6)
+[09:12:42.584] Client #6: REGISTER S1005 -> 103 Research Conference OK (place 3 of 6)
+[09:12:42.584] Client #2: REGISTER S1002 -> 103 Research Conference OK (place 3 of 6)
+[09:12:42.584] Client #5: REGISTER S1006 -> 103 Research Conference OK (place 2 of 6)
+[09:12:42.584] Client #1: REGISTER S1001 -> 103 Research Conference OK (place 2 of 6)
+[09:12:42.585] Client #8: REGISTER S1008 -> 103 Research Conference OK (place 6 of 6)
+[09:12:42.584] Client #10: REGISTER S1010 -> 103 Research Conference OK (place 5 of 6)
+[09:12:42.585] Client #4: REGISTER S1003 -> 103 Research Conference OK (place 7 of 6)
+[09:12:42.584] Client #7: REGISTER S1009 -> 103 Research Conference OK (place 4 of 6)
+[09:12:42.586] Client #6 (S1005) logged out (QUIT)
+[09:12:42.586] Connected clients (9): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #7 S1009 #8 S1008 #9 S1007 #10 S1010
+[09:12:42.586] Client #10 (S1010) logged out (QUIT)
+[09:12:42.586] Connected clients (8): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #7 S1009 #8 S1008 #9 S1007
+[09:12:42.586] Client #7 (S1009) logged out (QUIT)
+[09:12:42.586] Connected clients (7): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #5 S1006 #8 S1008 #9 S1007
+[09:12:42.586] Client #5 (S1006) logged out (QUIT)
+[09:12:42.586] Connected clients (6): #1 S1001 #2 S1002 #3 S1004 #4 S1003 #8 S1008 #9 S1007
+[09:12:42.586] Client #3 (S1004) logged out (QUIT)
+[09:12:42.586] Connected clients (5): #1 S1001 #2 S1002 #4 S1003 #8 S1008 #9 S1007
+[09:12:42.587] Client #9 (S1007) logged out (QUIT)
+[09:12:42.587] Connected clients (4): #1 S1001 #2 S1002 #4 S1003 #8 S1008
+[09:12:42.587] Client #11 connected from 127.0.0.1:46088
+[09:12:42.587] Connected clients (5): #1 S1001 #2 S1002 #11 (not logged in) #4 S1003 #8 S1008
+[09:12:42.587] Client #2 (S1002) logged out (QUIT)
+[09:12:42.587] Connected clients (4): #1 S1001 #11 (not logged in) #4 S1003 #8 S1008
+[09:12:42.587] Client #1 (S1001) logged out (QUIT)
+[09:12:42.587] Connected clients (3): #11 (not logged in) #4 S1003 #8 S1008
+[09:12:42.587] Client #4 (S1003) logged out (QUIT)
+[09:12:42.588] Connected clients (2): #11 (not logged in) #8 S1008
+[09:12:42.588] Client #8 (S1008) logged out (QUIT)
+[09:12:42.588] Connected clients (1): #11 (not logged in)
+[09:12:42.588] Client #11: AUTH S1001 accepted (Amina)
+[09:12:42.588] Connected clients (1): #11 S1001
+[09:12:42.588] Client #11 (S1001) logged out (QUIT)
+[09:12:42.588] Connected clients (0): none
+Without mutual exclusion several threads pass the capacity check before any of them
+records its registration, so the event is over-booked. With the lock this never happens.
+
+==================================================================
+Extra: idle timeout and shutdown notice (server D, idle timeout 3 s)
+==================================================================
+$ ./server -p 9104 -t 3        (server started, log: evidence/server_D.log)
+A student logs in and then does nothing for 5 s:
+$ (printf 'S1005\n'; sleep 5) | ./client 127.0.0.1 9104
+Choose an option [1-4]: 
+The server closed the session because it was idle for too long.
+Registration session closed. Goodbye, S1005.
+--- server log ---
+[09:12:42.680] Client #1 connected from 127.0.0.1:48574
+[09:12:42.680] Connected clients (1): #1 (not logged in)
+[09:12:42.681] Client #1: AUTH S1005 accepted (Esi)
+[09:12:42.681] Connected clients (1): #1 S1005
+[09:12:45.732] Client #1 (S1005) timed out (idle) and was disconnected
+[09:12:45.732] Connected clients (0): none
+Two students are connected when the server is stopped with Ctrl+C:
+$ kill -INT <server pid>
+The server is shutting down. Your registrations are saved.
+Registration session closed. Goodbye, S1006.
+The server is shutting down. Your registrations are saved.
+Registration session closed. Goodbye, S1007.
+--- server log ---
+[09:12:47.710] Client #2 connected from 127.0.0.1:48588
+[09:12:47.710] Connected clients (1): #2 (not logged in)
+[09:12:47.710] Client #2: AUTH S1006 accepted (Farai)
+[09:12:47.710] Connected clients (1): #2 S1006
+[09:12:47.710] Client #3 connected from 127.0.0.1:48594
+[09:12:47.711] Connected clients (2): #2 S1006 #3 (not logged in)
+[09:12:47.711] Client #3: AUTH S1007 accepted (Grace)
+[09:12:47.711] Connected clients (2): #2 S1006 #3 S1007
+[09:12:48.722] Shutting down: notifying 2 connected client(s)
+[09:12:48.722] Client #2 (S1006) disconnected (server shutdown)
+[09:12:48.722] Connected clients (1): #3 S1007
+[09:12:48.722] Client #3 (S1007) disconnected (server shutdown)
+[09:12:48.722] Connected clients (0): none
+[09:12:48.722] Final registrations:
+[09:12:48.722]   101 AI Workshop            0/5: (none)
+[09:12:48.722]   102 Cybersecurity Seminar  0/4: (none)
+[09:12:48.722]   103 Research Conference    0/6: (none)
+[09:12:48.722] Server stopped after serving 3 connection(s)
+
+Demo finished.

@@ -1,0 +1,5 @@
+Stress test: 100 runs per build at --speed 500, seeds 1..100
+  default     100/100 runs passed   (last run: OK (peak queue 5/5))
+  fast_staff  100/100 runs passed   (last run: OK (peak queue 1/5))
+  capacity_1  100/100 runs passed   (last run: OK (peak queue 1/1))
+Failures: 0

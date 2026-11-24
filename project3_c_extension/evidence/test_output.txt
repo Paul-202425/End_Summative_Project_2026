@@ -1,0 +1,96 @@
+sensor_processor 1.0.0 loaded from /home/paul-masamvu/school/End_Summative_Project_2026/project3_c_extension/sensor_processor.cpython-314-x86_64-linux-gnu.so
+functions: count_outliers, filter_readings, maximum_difference, moving_average, sensor_summary
+
+=== 1. Sample readings: greenhouse temperature (deg C) from 12 IoT sensors ===
+  readings: [22.4, 23.1, 24.8, 85.0, 25.3, -12.5, 26.7, 24.1, 23.9, 31.2, 22.8, 25.0]
+  acceptable range: 15.0 .. 35.0
+  filter_readings(readings, 15.0, 35.0) -> [22.4, 23.1, 24.8, 25.3, 26.7, 24.1, 23.9, 31.2, 22.8, 25.0]
+  count_outliers(readings, 15.0, 35.0)  -> 2
+  moving_average(readings, 3)           -> [23.433, 44.3, 45.033, 32.6, 13.167, 12.767, 24.9, 26.4, 25.967, 26.333]
+  maximum_difference(readings)          -> 97.5
+  sensor_summary(readings)              -> {'samples': 12, 'minimum': -12.5, 'maximum': 85.0, 'average': 26.816666666666666, 'above_average': 2}
+  sensor_summary(filtered readings)     -> {'samples': 10, 'minimum': 22.4, 'maximum': 31.2, 'average': 24.93, 'above_average': 4}
+  PASS  filter_readings on the sample: [22.4, 23.1, 24.8, 25.3, 26.7, 24.1, 23.9, 31.2, 22.8, 25.0]
+  PASS  count_outliers on the sample: 2
+  PASS  moving_average on the sample: [23.433333333333334, 44.300000000000004, 45.03333333333333, 32.6, 13.166666666666666, 12.766666666666666, 24.900000000000002, 26.400000000000002, 25.96666666666667, 26.333333333333332]
+  PASS  maximum_difference on the sample: 97.5
+  PASS  sensor_summary on the sample: {'samples': 12, 'minimum': -12.5, 'maximum': 85.0, 'average': 26.816666666666666, 'above_average': 2}
+
+=== 2. Examples from the brief ===
+  PASS  filter_readings([10.5, 25.0, 110.0, 35.5], 20.0, 40.0): [25.0, 35.5]
+  PASS  count_outliers([10.5, 25.0, 110.0, 35.5], 20.0, 40.0): 2
+  PASS  moving_average([10.0, 20.0, 30.0, 40.0], 2): [15.0, 25.0, 35.0]
+  PASS  maximum_difference([10.0, 25.0, 40.0, 15.0]): 30.0
+  PASS  sensor_summary([10.0, 20.0, 30.0, 40.0]): {'samples': 4, 'minimum': 10.0, 'maximum': 40.0, 'average': 25.0, 'above_average': 2}
+
+=== 3. Lists, tuples, ints and keyword arguments ===
+  PASS  tuple input: [25.0, 35.5]
+  PASS  int readings are returned as floats: [25.0, 35.0]
+  PASS  mixed int/float: [15.0, 25.0, 35.0]
+  PASS  keyword arguments: 2
+  PASS  summary of a tuple of ints: {'samples': 5, 'minimum': 1.0, 'maximum': 100.0, 'average': 22.0, 'above_average': 1}
+  PASS  input list is not modified: [5.0, 1.0, 9.0]
+
+=== 4. Empty input ===
+  PASS  filter_readings([]) -> empty list: []
+  PASS  filter_readings(()) -> empty list: []
+  PASS  count_outliers([]) -> 0: 0
+  PASS  moving_average([]): ValueError: moving_average() needs at least one reading
+  PASS  maximum_difference([]): ValueError: maximum_difference() needs at least one reading
+  PASS  sensor_summary(()): ValueError: sensor_summary() needs at least one reading
+
+=== 5. Invalid input ===
+  PASS  data is a string: TypeError: data must be a list or tuple of numbers, not str
+  PASS  data is a dict: TypeError: data must be a list or tuple of numbers, not dict
+  PASS  data is a set: TypeError: data must be a list or tuple of numbers, not set
+  PASS  data is None: TypeError: data must be a list or tuple of numbers, not NoneType
+  PASS  data is a generator: TypeError: data must be a list or tuple of numbers, not generator
+  PASS  non-numeric reading: TypeError: data[1] must be an int or float, not str
+  PASS  None reading: TypeError: data[1] must be an int or float, not NoneType
+  PASS  bool reading: TypeError: data[1] must be an int or float, not bool
+  PASS  complex reading: TypeError: data[1] must be an int or float, not complex
+  PASS  int too large for a double: OverflowError: data[1] is too large to convert to a float
+  PASS  window = 0: ValueError: window must be at least 1, got 0
+  PASS  window = -2: ValueError: window must be at least 1, got -2
+  PASS  window larger than the data: ValueError: window (4) cannot be larger than the number of readings (3)
+  PASS  window is a float: TypeError: window must be an int, not float
+  PASS  window is a bool: TypeError: window must be an int, not bool
+  PASS  window is a string: TypeError: window must be an int, not str
+  PASS  minimum > maximum: ValueError: minimum (40) must not be greater than maximum (20)
+  PASS  minimum > maximum (count_outliers): ValueError: minimum (5) must not be greater than maximum (1)
+  PASS  NaN as a limit: ValueError: minimum and maximum must not be NaN
+  PASS  non-numeric limit: TypeError: must be real number, not str
+  PASS  NaN reading in sensor_summary: ValueError: data[1] is nan; readings must be finite numbers
+  PASS  infinite reading in moving_average: ValueError: data[1] is inf; readings must be finite numbers
+  PASS  missing argument: TypeError: filter_readings() missing required argument 'maximum' (pos 3)
+  PASS  too many arguments: TypeError: sensor_processor.maximum_difference() takes exactly one argument (2 given)
+
+=== 6. Boundary conditions ===
+  PASS  range limits are inclusive: [20.0, 40.0]
+  PASS  readings on the limits are not outliers: 0
+  PASS  minimum == maximum: [5.0, 5.0]
+  PASS  NaN reading is excluded by filter_readings: [1.0]
+  PASS  NaN reading counts as an outlier: 1
+  PASS  infinite limits keep everything: [-1e+300, 0.0, 1e+300]
+  PASS  window == len(data): [2.5]
+  PASS  window == 1 returns the readings: [3.0, 1.0, 2.0]
+  PASS  single reading: difference 0.0: 0.0
+  PASS  single reading summary: {'samples': 1, 'minimum': 7.5, 'maximum': 7.5, 'average': 7.5, 'above_average': 0}
+  PASS  all readings equal: none above average: 0
+  PASS  negative readings: 25.0
+  PASS  numerical accuracy: 0.1 repeated 10 times: 0.1
+  PASS  moving average does not drift (1e8 + small values): 1.0
+
+=== 7. Agreement with pure Python on random data (200 datasets) ===
+  PASS  random datasets that disagree with Python: 0
+  PASS  100,000 readings: mean equals statistics.fmean: True
+
+=== 8. Reference counting and memory ===
+  PASS  filter_readings shares the original float objects: True
+  PASS  ...which adds one reference to that float: 1
+  PASS  list refcount unchanged after 5,000 rounds of calls: 0
+  PASS  item refcount unchanged after 5,000 rounds of calls: 0
+  traced memory growth after 5,000 rounds: 0 bytes (a leak of one float per call would show as hundreds of kilobytes)
+  PASS  no memory growth (< 4 KiB) after 5,000 rounds: True
+
+Result: 67 passed, 0 failed

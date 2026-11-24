@@ -1,0 +1,24 @@
+Record 1: "25" -> valid (25)
+Record 2: "30" -> valid (30)
+Record 3: "invalid" -> INVALID: not an integer
+Record 4: "18" -> valid (18)
+Record 5: "42" -> valid (42)
+Record 6: "-5" -> INVALID: out of range (0-100)
+Record 7: "" -> INVALID: empty record
+Record 8: "100" -> valid (100)
+Record 9: "0" -> valid (0)
+Record 10: "101" -> INVALID: out of range (0-100)
+Record 11: " 73" -> valid (73)
+Record 12: "88 " -> valid (88)
+Record 13: "12.5" -> INVALID: not an integer
+Record 14: "+64" -> valid (64)
+Record 15: "abc123" -> INVALID: not an integer
+Record 16: "" -> INVALID: empty record
+Record 17: "55" -> valid (55)
+
+Total records: 17
+Valid measurements: 10
+Invalid measurements: 7
+Sum of valid measurements: 495
+Minimum measurement: 0
+Maximum measurement: 100

@@ -1,0 +1,25 @@
+Record 1: "0" -> valid (0)
+Record 2: "100" -> valid (100)
+Record 3: "101" -> INVALID: out of range (0-100)
+Record 4: "-1" -> INVALID: out of range (0-100)
+Record 5: "-0" -> valid (0)
+Record 6: "+7" -> valid (7)
+Record 7: "007" -> valid (7)
+Record 8: "99999999999999999999999" -> INVALID: out of range (0-100)
+Record 9: " 50 " -> valid (50)
+Record 10: "\t60\t" -> valid (60)
+Record 11: "5 5" -> INVALID: not an integer
+Record 12: "12a" -> INVALID: not an integer
+Record 13: "+" -> INVALID: not an integer
+Record 14: "-" -> INVALID: not an integer
+Record 15: "1.5" -> INVALID: not an integer
+Record 16: "--3" -> INVALID: not an integer
+Record 17: "+-4" -> INVALID: not an integer
+Record 18: "- 9" -> INVALID: not an integer
+
+Total records: 18
+Valid measurements: 7
+Invalid measurements: 11
+Sum of valid measurements: 224
+Minimum measurement: 0
+Maximum measurement: 100

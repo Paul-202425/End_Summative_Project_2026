@@ -1,0 +1,16 @@
+$ make clean
+rm -f program program_debug
+
+$ make all
+gcc -Wall -O0 -fno-inline -o program program.c
+strip program
+gcc -Wall -O0 -g -fno-inline -o program_debug program.c
+
+$ file program program_debug
+program:       ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=475ea404e3181243d85d0d8ea64b5af12fca43da, for GNU/Linux 3.2.0, stripped
+program_debug: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=15b8dfda69fc5b1405fe255f38eb8af6642c17ad, for GNU/Linux 3.2.0, with debug_info, not stripped
+
+$ ls -l program program_debug
+-rwxrwxr-x 1 paul-masamvu paul-masamvu 14472 Nov 24 08:32 program
+-rwxrwxr-x 1 paul-masamvu paul-masamvu 20272 Nov 24 08:32 program_debug
+

@@ -1,0 +1,12 @@
+Record 1: "abc" -> INVALID: not an integer
+Record 2: "-3" -> INVALID: out of range (0-100)
+Record 3: "101" -> INVALID: out of range (0-100)
+Record 4: "" -> INVALID: empty record
+Record 5: "1e2" -> INVALID: not an integer
+
+Total records: 5
+Valid measurements: 0
+Invalid measurements: 5
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A

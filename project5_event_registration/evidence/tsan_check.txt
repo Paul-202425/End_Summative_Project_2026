@@ -1,0 +1,6 @@
+Event 103 now has 6/6 registered: capacity respected
+Event 102 now has 4/4 registered: capacity respected
+Event 101 now has 1/5 registered: capacity respected
+Server log: 31 connections, 26 registration attempts
+[09:12:05.566] Server stopped after serving 31 connection(s)
+ThreadSanitizer warnings: 0

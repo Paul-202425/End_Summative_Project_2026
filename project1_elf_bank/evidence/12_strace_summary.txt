@@ -1,0 +1,41 @@
+$ strace -c ./program
+===== Simple Bank Transaction Processor =====
+Opening balance: 1500.00
+
+ID     Type            Amount     Balance  Status
+1001   Deposit        2500.00     4000.00  OK
+1002   Withdrawal      800.00     3200.00  OK
+1003   Deposit        1200.50     4400.50  OK
+1004   Withdrawal      300.25     4100.25  OK
+1005   Withdrawal     5000.00     4100.25  REJECTED (insufficient funds)
+1006   Deposit         750.00     4850.25  OK
+
+---------------- Summary ----------------
+Transactions processed : 6
+Total deposits         :    4450.50
+Total withdrawals      :    1100.25
+Rejected withdrawals   : 1
+Final account balance  :    4850.25
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 54.40    0.000519         519         1           execve
+ 14.36    0.000137           8        16           write
+ 11.01    0.000105          13         8           mmap
+  4.82    0.000046          15         3           mprotect
+  2.62    0.000025          25         1           munmap
+  2.20    0.000021           7         3           brk
+  1.99    0.000019           9         2           openat
+  1.68    0.000016           5         3           fstat
+  1.05    0.000010           5         2           close
+  1.05    0.000010           5         2           pread64
+  0.84    0.000008           8         1         1 access
+  0.73    0.000007           7         1           prlimit64
+  0.63    0.000006           6         1           read
+  0.63    0.000006           6         1           getrandom
+  0.52    0.000005           5         1           arch_prctl
+  0.52    0.000005           5         1           set_tid_address
+  0.52    0.000005           5         1           rseq
+  0.42    0.000004           4         1           set_robust_list
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000954          19        49         1 total
+

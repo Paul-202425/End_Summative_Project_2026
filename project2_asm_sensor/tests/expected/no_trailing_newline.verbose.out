@@ -1,0 +1,10 @@
+Record 1: "10" -> valid (10)
+Record 2: "20" -> valid (20)
+Record 3: "30" -> valid (30)
+
+Total records: 3
+Valid measurements: 3
+Invalid measurements: 0
+Sum of valid measurements: 60
+Minimum measurement: 10
+Maximum measurement: 30

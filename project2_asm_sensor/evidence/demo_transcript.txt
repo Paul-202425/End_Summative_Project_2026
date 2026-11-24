@@ -1,0 +1,319 @@
+
+==================== Build (NASM, x86-64 Linux) ====================
+
+$ nasm -v
+NASM version 3.01
+[exit status 0]
+
+$ nasm -f elf64 -g -F dwarf -o sensor_stats.o sensor_stats.asm && ld -o sensor_stats sensor_stats.o
+[exit status 0]
+
+$ file sensor_stats
+sensor_stats: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped
+[exit status 0]
+
+==================== 1. Example from the brief ====================
+
+$ cat -A tests/brief_example.txt
+25$
+30$
+invalid$
+18$
+42$
+-5$
+[exit status 0]
+
+$ ./sensor_stats tests/brief_example.txt
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 115
+Minimum measurement: 18
+Maximum measurement: 42
+[exit status 0]
+(The valid values are 25, 30, 18 and 42, so the correct sum is 115 and the maximum is 42.)
+
+==================== 2. sensor_readings.txt: valid, invalid and empty records ====================
+
+$ cat -A sensor_readings.txt
+25$
+30$
+invalid$
+18$
+42$
+-5$
+$
+100$
+0$
+101$
+ 73$
+88 $
+12.5$
++64$
+abc123$
+$
+55$
+[exit status 0]
+
+$ ./sensor_stats
+Total records: 17
+Valid measurements: 10
+Invalid measurements: 7
+Sum of valid measurements: 495
+Minimum measurement: 0
+Maximum measurement: 100
+[exit status 0]
+
+$ ./sensor_stats -v
+Record 1: "25" -> valid (25)
+Record 2: "30" -> valid (30)
+Record 3: "invalid" -> INVALID: not an integer
+Record 4: "18" -> valid (18)
+Record 5: "42" -> valid (42)
+Record 6: "-5" -> INVALID: out of range (0-100)
+Record 7: "" -> INVALID: empty record
+Record 8: "100" -> valid (100)
+Record 9: "0" -> valid (0)
+Record 10: "101" -> INVALID: out of range (0-100)
+Record 11: " 73" -> valid (73)
+Record 12: "88 " -> valid (88)
+Record 13: "12.5" -> INVALID: not an integer
+Record 14: "+64" -> valid (64)
+Record 15: "abc123" -> INVALID: not an integer
+Record 16: "" -> INVALID: empty record
+Record 17: "55" -> valid (55)
+
+Total records: 17
+Valid measurements: 10
+Invalid measurements: 7
+Sum of valid measurements: 495
+Minimum measurement: 0
+Maximum measurement: 100
+[exit status 0]
+
+==================== 3. Windows (CRLF) line endings, including an empty CRLF line ====================
+
+$ cat -A tests/crlf_endings.txt
+25^M$
+30^M$
+invalid^M$
+18^M$
+^M$
+42^M$
+-5^M$
+[exit status 0]
+
+$ ./sensor_stats -v tests/crlf_endings.txt
+Record 1: "25\r" -> valid (25)
+Record 2: "30\r" -> valid (30)
+Record 3: "invalid\r" -> INVALID: not an integer
+Record 4: "18\r" -> valid (18)
+Record 5: "\r" -> INVALID: empty record
+Record 6: "42\r" -> valid (42)
+Record 7: "-5\r" -> INVALID: out of range (0-100)
+
+Total records: 7
+Valid measurements: 4
+Invalid measurements: 3
+Sum of valid measurements: 115
+Minimum measurement: 18
+Maximum measurement: 42
+[exit status 0]
+
+$ cat -A tests/mixed_endings.txt; echo
+5^M$
+10$
+15^M$
+$
+20
+[exit status 0]
+
+$ ./sensor_stats -v tests/mixed_endings.txt
+Record 1: "5\r" -> valid (5)
+Record 2: "10" -> valid (10)
+Record 3: "15\r" -> valid (15)
+Record 4: "" -> INVALID: empty record
+Record 5: "20" -> valid (20)
+
+Total records: 5
+Valid measurements: 4
+Invalid measurements: 1
+Sum of valid measurements: 50
+Minimum measurement: 5
+Maximum measurement: 20
+[exit status 0]
+
+==================== 4. Empty records and files with no valid measurement ====================
+
+$ cat -A tests/only_blank_lines.txt
+$
+$
+   $
+^I$
+[exit status 0]
+
+$ ./sensor_stats -v tests/only_blank_lines.txt
+Record 1: "" -> INVALID: empty record
+Record 2: "" -> INVALID: empty record
+Record 3: "   " -> INVALID: empty record
+Record 4: "\t" -> INVALID: empty record
+
+Total records: 4
+Valid measurements: 0
+Invalid measurements: 4
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+[exit status 0]
+
+$ wc -c tests/empty_file.txt
+0 tests/empty_file.txt
+[exit status 0]
+
+$ ./sensor_stats tests/empty_file.txt
+Total records: 0
+Valid measurements: 0
+Invalid measurements: 0
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+[exit status 0]
+
+$ cat -A tests/no_valid.txt
+abc$
+-3$
+101$
+$
+1e2$
+[exit status 0]
+
+$ ./sensor_stats -v tests/no_valid.txt
+Record 1: "abc" -> INVALID: not an integer
+Record 2: "-3" -> INVALID: out of range (0-100)
+Record 3: "101" -> INVALID: out of range (0-100)
+Record 4: "" -> INVALID: empty record
+Record 5: "1e2" -> INVALID: not an integer
+
+Total records: 5
+Valid measurements: 0
+Invalid measurements: 5
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+[exit status 0]
+
+==================== 5. Last line without a newline, and boundary values ====================
+
+$ od -c tests/no_trailing_newline.txt
+0000000   1   0  \n   2   0  \n   3   0
+0000010
+[exit status 0]
+
+$ ./sensor_stats -v tests/no_trailing_newline.txt
+Record 1: "10" -> valid (10)
+Record 2: "20" -> valid (20)
+Record 3: "30" -> valid (30)
+
+Total records: 3
+Valid measurements: 3
+Invalid measurements: 0
+Sum of valid measurements: 60
+Minimum measurement: 10
+Maximum measurement: 30
+[exit status 0]
+
+$ ./sensor_stats -v tests/boundaries.txt
+Record 1: "0" -> valid (0)
+Record 2: "100" -> valid (100)
+Record 3: "101" -> INVALID: out of range (0-100)
+Record 4: "-1" -> INVALID: out of range (0-100)
+Record 5: "-0" -> valid (0)
+Record 6: "+7" -> valid (7)
+Record 7: "007" -> valid (7)
+Record 8: "99999999999999999999999" -> INVALID: out of range (0-100)
+Record 9: " 50 " -> valid (50)
+Record 10: "\t60\t" -> valid (60)
+Record 11: "5 5" -> INVALID: not an integer
+Record 12: "12a" -> INVALID: not an integer
+Record 13: "+" -> INVALID: not an integer
+Record 14: "-" -> INVALID: not an integer
+Record 15: "1.5" -> INVALID: not an integer
+Record 16: "--3" -> INVALID: not an integer
+Record 17: "+-4" -> INVALID: not an integer
+Record 18: "- 9" -> INVALID: not an integer
+
+Total records: 18
+Valid measurements: 7
+Invalid measurements: 11
+Sum of valid measurements: 224
+Minimum measurement: 0
+Maximum measurement: 100
+[exit status 0]
+
+==================== 6. File errors ====================
+
+$ ./sensor_stats missing_file.txt
+Error: cannot open 'missing_file.txt': No such file or directory
+[exit status 1]
+
+$ ./sensor_stats tests
+Error: cannot read 'tests': Is a directory
+[exit status 2]
+
+$ cp tests/brief_example.txt tests/build/no_permission.txt && chmod 000 tests/build/no_permission.txt && ./sensor_stats tests/build/no_permission.txt; rc=$?; rm -f tests/build/no_permission.txt; exit $rc
+Error: cannot open 'tests/build/no_permission.txt': Permission denied
+[exit status 1]
+
+$ ./sensor_stats -x
+Usage: sensor_stats [-v] [FILE]
+  FILE defaults to sensor_readings.txt; -v lists every record
+[exit status 1]
+
+==================== 7. Large input: 1,000,000 records processed through a 4096-byte buffer ====================
+
+$ ls -l tests/build/big_input.txt
+-rw-rw-r-- 1 paul-masamvu paul-masamvu 2977679 Nov 24 08:40 tests/build/big_input.txt
+[exit status 0]
+
+$ time ./sensor_stats tests/build/big_input.txt
+Total records: 1000000
+Valid measurements: 800028
+Invalid measurements: 199972
+Sum of valid measurements: 39977773
+Minimum measurement: 0
+Maximum measurement: 100
+
+real	0m0.017s
+user	0m0.016s
+sys	0m0.001s
+[exit status 0]
+
+$ python3 -I tests/reference.py tests/build/big_input.txt | md5sum; ./sensor_stats tests/build/big_input.txt | md5sum
+411b32e95eba304c50a66cacc07b53b0  -
+411b32e95eba304c50a66cacc07b53b0  -
+[exit status 0]
+
+$ strace -c ./sensor_stats tests/build/big_input.txt > /dev/null
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 70.59    0.000900           1       728           read
+ 28.55    0.000364         364         1           execve
+  0.86    0.000011          11         1           open
+  0.00    0.000000           0         1           write
+  0.00    0.000000           0         1           close
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.001275           1       732           total
+[exit status 0]
+
+==================== 8. The only system calls the program makes ====================
+
+$ strace ./sensor_stats tests/brief_example.txt > /dev/null
+execve("./sensor_stats", ["./sensor_stats", "tests/brief_example.txt"], 0x7fff37240b28 /* 103 vars */) = 0
+open("tests/brief_example.txt", O_RDONLY) = 3
+read(3, "25\n30\ninvalid\n18\n42\n-5\n", 4096) = 23
+read(3, "", 4096)                       = 0
+close(3)                                = 0
+write(1, "Total records: 6\nValid measureme"..., 142) = 142
+exit(0)                                 = ?
++++ exited with 0 +++
+[exit status 0]

@@ -1,0 +1,28 @@
+[09:12:42.653] Event registration server listening on port 9104 (idle timeout 3 s)
+[09:12:42.653]   Event 101 AI Workshop            capacity 5, registered 0
+[09:12:42.653]   Event 102 Cybersecurity Seminar  capacity 4, registered 0
+[09:12:42.653]   Event 103 Research Conference    capacity 6, registered 0
+[09:12:42.680] Client #1 connected from 127.0.0.1:48574
+[09:12:42.680] Connected clients (1): #1 (not logged in)
+[09:12:42.681] Client #1: AUTH S1005 accepted (Esi)
+[09:12:42.681] Connected clients (1): #1 S1005
+[09:12:45.732] Client #1 (S1005) timed out (idle) and was disconnected
+[09:12:45.732] Connected clients (0): none
+[09:12:47.710] Client #2 connected from 127.0.0.1:48588
+[09:12:47.710] Connected clients (1): #2 (not logged in)
+[09:12:47.710] Client #2: AUTH S1006 accepted (Farai)
+[09:12:47.710] Connected clients (1): #2 S1006
+[09:12:47.710] Client #3 connected from 127.0.0.1:48594
+[09:12:47.711] Connected clients (2): #2 S1006 #3 (not logged in)
+[09:12:47.711] Client #3: AUTH S1007 accepted (Grace)
+[09:12:47.711] Connected clients (2): #2 S1006 #3 S1007
+[09:12:48.722] Shutting down: notifying 2 connected client(s)
+[09:12:48.722] Client #2 (S1006) disconnected (server shutdown)
+[09:12:48.722] Connected clients (1): #3 S1007
+[09:12:48.722] Client #3 (S1007) disconnected (server shutdown)
+[09:12:48.722] Connected clients (0): none
+[09:12:48.722] Final registrations:
+[09:12:48.722]   101 AI Workshop            0/5: (none)
+[09:12:48.722]   102 Cybersecurity Seminar  0/4: (none)
+[09:12:48.722]   103 Research Conference    0/6: (none)
+[09:12:48.722] Server stopped after serving 3 connection(s)

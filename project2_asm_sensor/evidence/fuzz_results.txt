@@ -1,0 +1,1 @@
+300 random files x 6 buffer sizes x 2 modes = 3600 runs, 0 mismatches (seed 2026)

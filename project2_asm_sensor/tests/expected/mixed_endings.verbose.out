@@ -1,0 +1,12 @@
+Record 1: "5\r" -> valid (5)
+Record 2: "10" -> valid (10)
+Record 3: "15\r" -> valid (15)
+Record 4: "" -> INVALID: empty record
+Record 5: "20" -> valid (20)
+
+Total records: 5
+Valid measurements: 4
+Invalid measurements: 1
+Sum of valid measurements: 50
+Minimum measurement: 5
+Maximum measurement: 20

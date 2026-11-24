@@ -1,0 +1,18 @@
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+$ uname -srmo
+Linux 7.0.0-44-generic x86_64 GNU/Linux
+
+$ gcc --version | head -1
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+$ ld --version | head -1
+GNU ld (GNU Binutils for Ubuntu) 2.46
+
+$ gdb --version | head -1
+GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1
+
+$ strace -V | head -1
+strace -- version 6.19
+

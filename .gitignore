@@ -1,0 +1,17 @@
+# Build output (project 1's program and program_debug are deliverables and ARE committed)
+*.o
+project2_asm_sensor/sensor_stats
+project2_asm_sensor/tests/build/
+project3_c_extension/build/
+project3_c_extension/*.so
+project3_c_extension/__pycache__/
+project4_library_threads/library_reservation
+project4_library_threads/library_reservation_tsan
+project4_library_threads/tests/build/
+project5_event_registration/server
+project5_event_registration/server_unsafe
+project5_event_registration/client
+project5_event_registration/race_test
+project5_event_registration/tests/build/
+__pycache__/
+*.pyc

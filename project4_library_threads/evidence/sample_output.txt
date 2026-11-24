@@ -1,0 +1,190 @@
+$ ./library_reservation
+=============== Library Book Reservation System ===============
+Queue capacity 5 | 15 reservations | submit 1 s | process 3 s | monitor every 4 s
+Rule: even book ID = available (APPROVED), odd book ID = unavailable (REJECTED)
+
+[  0.00s] MAIN     Starting the student (producer), staff (consumer) and monitor threads
+[  0.00s] STUDENT  Preparing reservation #1 for book 167 (takes 1 s)
+[  0.00s] STAFF    Queue EMPTY: waiting for reservation requests
+[  1.00s] STUDENT  Submitted reservation #1 (book 167)   queue [#1] 1/5
+[  1.00s] STUDENT  Preparing reservation #2 for book 127 (takes 1 s)
+[  1.00s] STAFF    Took reservation #1 (book 167) for processing   queue [] 0/5
+[  2.00s] STUDENT  Submitted reservation #2 (book 127)   queue [#2] 1/5
+[  2.00s] STUDENT  Preparing reservation #3 for book 125 (takes 1 s)
+[  3.00s] STUDENT  Submitted reservation #3 (book 125)   queue [#2 #3] 2/5
+[  3.00s] STUDENT  Preparing reservation #4 for book 120 (takes 1 s)
+[  4.00s] MONITOR  ------------- Report 1 -------------
+                   Total reservations submitted : 3
+                   Total reservations processed : 0
+                   Approved reservations        : 0
+                   Rejected reservations        : 0
+                   Current queue size           : 2/5 [#2 #3] (head=1 tail=3)
+                   Being processed              : #1
+[  4.00s] STAFF    Reservation #1 REJECTED: book 167 is unavailable (odd ID)
+[  4.00s] STAFF    Took reservation #2 (book 127) for processing   queue [#3] 1/5
+[  4.00s] STUDENT  Submitted reservation #4 (book 120)   queue [#3 #4] 2/5
+[  4.00s] STUDENT  Preparing reservation #5 for book 179 (takes 1 s)
+[  5.00s] STUDENT  Submitted reservation #5 (book 179)   queue [#3 #4 #5] 3/5
+[  5.00s] STUDENT  Preparing reservation #6 for book 142 (takes 1 s)
+[  6.00s] STUDENT  Submitted reservation #6 (book 142)   queue [#3 #4 #5 #6] 4/5
+[  6.00s] STUDENT  Preparing reservation #7 for book 109 (takes 1 s)
+[  7.00s] STAFF    Reservation #2 REJECTED: book 127 is unavailable (odd ID)
+[  7.00s] STAFF    Took reservation #3 (book 125) for processing   queue [#4 #5 #6] 3/5
+[  7.00s] STUDENT  Submitted reservation #7 (book 109)   queue [#4 #5 #6 #7] 4/5
+[  7.00s] STUDENT  Preparing reservation #8 for book 133 (takes 1 s)
+[  8.00s] MONITOR  ------------- Report 2 -------------
+                   Total reservations submitted : 7
+                   Total reservations processed : 2
+                   Approved reservations        : 0
+                   Rejected reservations        : 2
+                   Current queue size           : 4/5 [#4 #5 #6 #7] (head=3 tail=2)
+                   Being processed              : #3
+[  8.00s] STUDENT  Submitted reservation #8 (book 133)   queue [#4 #5 #6 #7 #8] 5/5
+[  8.00s] STUDENT  Preparing reservation #9 for book 117 (takes 1 s)
+[  9.00s] STUDENT  Queue FULL [#4 #5 #6 #7 #8] 5/5: reservation #9 waits for a free slot
+[ 10.00s] STAFF    Reservation #3 REJECTED: book 125 is unavailable (odd ID)
+[ 10.00s] STAFF    Took reservation #4 (book 120) for processing   queue [#5 #6 #7 #8] 4/5
+[ 10.00s] STUDENT  Submitted reservation #9 (book 117)   queue [#5 #6 #7 #8 #9] 5/5
+[ 10.00s] STUDENT  Preparing reservation #10 for book 166 (takes 1 s)
+[ 11.00s] STUDENT  Queue FULL [#5 #6 #7 #8 #9] 5/5: reservation #10 waits for a free slot
+[ 12.00s] MONITOR  ------------- Report 3 -------------
+                   Total reservations submitted : 9
+                   Total reservations processed : 3
+                   Approved reservations        : 0
+                   Rejected reservations        : 3
+                   Current queue size           : 5/5 [#5 #6 #7 #8 #9] (head=4 tail=4)
+                   Being processed              : #4
+[ 13.00s] STAFF    Reservation #4 APPROVED: book 120 is available (even ID)
+[ 13.00s] STAFF    Took reservation #5 (book 179) for processing   queue [#6 #7 #8 #9] 4/5
+[ 13.00s] STUDENT  Submitted reservation #10 (book 166)   queue [#6 #7 #8 #9 #10] 5/5
+[ 13.00s] STUDENT  Preparing reservation #11 for book 168 (takes 1 s)
+[ 14.00s] STUDENT  Queue FULL [#6 #7 #8 #9 #10] 5/5: reservation #11 waits for a free slot
+[ 16.00s] MONITOR  ------------- Report 4 -------------
+                   Total reservations submitted : 10
+                   Total reservations processed : 4
+                   Approved reservations        : 1
+                   Rejected reservations        : 3
+                   Current queue size           : 5/5 [#6 #7 #8 #9 #10] (head=0 tail=0)
+                   Being processed              : #5
+[ 16.00s] STAFF    Reservation #5 REJECTED: book 179 is unavailable (odd ID)
+[ 16.00s] STAFF    Took reservation #6 (book 142) for processing   queue [#7 #8 #9 #10] 4/5
+[ 16.00s] STUDENT  Submitted reservation #11 (book 168)   queue [#7 #8 #9 #10 #11] 5/5
+[ 16.00s] STUDENT  Preparing reservation #12 for book 132 (takes 1 s)
+[ 17.00s] STUDENT  Queue FULL [#7 #8 #9 #10 #11] 5/5: reservation #12 waits for a free slot
+[ 19.00s] STAFF    Reservation #6 APPROVED: book 142 is available (even ID)
+[ 19.00s] STAFF    Took reservation #7 (book 109) for processing   queue [#8 #9 #10 #11] 4/5
+[ 19.00s] STUDENT  Submitted reservation #12 (book 132)   queue [#8 #9 #10 #11 #12] 5/5
+[ 19.00s] STUDENT  Preparing reservation #13 for book 113 (takes 1 s)
+[ 20.00s] MONITOR  ------------- Report 5 -------------
+                   Total reservations submitted : 12
+                   Total reservations processed : 6
+                   Approved reservations        : 2
+                   Rejected reservations        : 4
+                   Current queue size           : 5/5 [#8 #9 #10 #11 #12] (head=2 tail=2)
+                   Being processed              : #7
+[ 20.00s] STUDENT  Queue FULL [#8 #9 #10 #11 #12] 5/5: reservation #13 waits for a free slot
+[ 22.00s] STAFF    Reservation #7 REJECTED: book 109 is unavailable (odd ID)
+[ 22.00s] STAFF    Took reservation #8 (book 133) for processing   queue [#9 #10 #11 #12] 4/5
+[ 22.00s] STUDENT  Submitted reservation #13 (book 113)   queue [#9 #10 #11 #12 #13] 5/5
+[ 22.00s] STUDENT  Preparing reservation #14 for book 121 (takes 1 s)
+[ 23.00s] STUDENT  Queue FULL [#9 #10 #11 #12 #13] 5/5: reservation #14 waits for a free slot
+[ 24.00s] MONITOR  ------------- Report 6 -------------
+                   Total reservations submitted : 13
+                   Total reservations processed : 7
+                   Approved reservations        : 2
+                   Rejected reservations        : 5
+                   Current queue size           : 5/5 [#9 #10 #11 #12 #13] (head=3 tail=3)
+                   Being processed              : #8
+[ 25.00s] STAFF    Reservation #8 REJECTED: book 133 is unavailable (odd ID)
+[ 25.00s] STAFF    Took reservation #9 (book 117) for processing   queue [#10 #11 #12 #13] 4/5
+[ 25.00s] STUDENT  Submitted reservation #14 (book 121)   queue [#10 #11 #12 #13 #14] 5/5
+[ 25.00s] STUDENT  Preparing reservation #15 for book 164 (takes 1 s)
+[ 26.00s] STUDENT  Queue FULL [#10 #11 #12 #13 #14] 5/5: reservation #15 waits for a free slot
+[ 28.00s] MONITOR  ------------- Report 7 -------------
+                   Total reservations submitted : 14
+                   Total reservations processed : 8
+                   Approved reservations        : 2
+                   Rejected reservations        : 6
+                   Current queue size           : 5/5 [#10 #11 #12 #13 #14] (head=4 tail=4)
+                   Being processed              : #9
+[ 28.00s] STAFF    Reservation #9 REJECTED: book 117 is unavailable (odd ID)
+[ 28.00s] STAFF    Took reservation #10 (book 166) for processing   queue [#11 #12 #13 #14] 4/5
+[ 28.00s] STUDENT  Submitted reservation #15 (book 164)   queue [#11 #12 #13 #14 #15] 5/5
+[ 28.00s] STUDENT  All 15 reservations submitted; student thread ends
+[ 31.00s] STAFF    Reservation #10 APPROVED: book 166 is available (even ID)
+[ 31.00s] STAFF    Took reservation #11 (book 168) for processing   queue [#12 #13 #14 #15] 4/5
+[ 32.00s] MONITOR  ------------- Report 8 -------------
+                   Total reservations submitted : 15
+                   Total reservations processed : 10
+                   Approved reservations        : 3
+                   Rejected reservations        : 7
+                   Current queue size           : 4/5 [#12 #13 #14 #15] (head=1 tail=0)
+                   Being processed              : #11
+[ 34.00s] STAFF    Reservation #11 APPROVED: book 168 is available (even ID)
+[ 34.00s] STAFF    Took reservation #12 (book 132) for processing   queue [#13 #14 #15] 3/5
+[ 36.00s] MONITOR  ------------- Report 9 -------------
+                   Total reservations submitted : 15
+                   Total reservations processed : 11
+                   Approved reservations        : 4
+                   Rejected reservations        : 7
+                   Current queue size           : 3/5 [#13 #14 #15] (head=2 tail=0)
+                   Being processed              : #12
+[ 37.00s] STAFF    Reservation #12 APPROVED: book 132 is available (even ID)
+[ 37.00s] STAFF    Took reservation #13 (book 113) for processing   queue [#14 #15] 2/5
+[ 40.00s] MONITOR  ------------- Report 10 -------------
+                   Total reservations submitted : 15
+                   Total reservations processed : 12
+                   Approved reservations        : 5
+                   Rejected reservations        : 7
+                   Current queue size           : 2/5 [#14 #15] (head=3 tail=0)
+                   Being processed              : #13
+[ 40.00s] STAFF    Reservation #13 REJECTED: book 113 is unavailable (odd ID)
+[ 40.00s] STAFF    Took reservation #14 (book 121) for processing   queue [#15] 1/5
+[ 43.00s] STAFF    Reservation #14 REJECTED: book 121 is unavailable (odd ID)
+[ 43.00s] STAFF    Took reservation #15 (book 164) for processing   queue [] 0/5
+[ 44.00s] MONITOR  ------------- Report 11 -------------
+                   Total reservations submitted : 15
+                   Total reservations processed : 14
+                   Approved reservations        : 5
+                   Rejected reservations        : 9
+                   Current queue size           : 0/5 [] (head=0 tail=0)
+                   Being processed              : #15
+[ 46.00s] STAFF    Reservation #15 APPROVED: book 164 is available (even ID)
+[ 46.01s] STAFF    Queue empty and no more requests coming; staff thread ends
+[ 46.01s] MONITOR  ------------- Final report -------------
+                   Total reservations submitted : 15
+                   Total reservations processed : 15
+                   Approved reservations        : 6
+                   Rejected reservations        : 9
+                   Current queue size           : 0/5 [] (head=0 tail=0)
+                   Being processed              : none
+[ 46.01s] MONITOR  All reservations processed; monitor thread ends
+[ 46.01s] MAIN     All three threads have ended
+
+==================== Reservation summary ====================
+  ID   Book   Outcome    Submitted   Taken by staff   Finished   Waited in queue
+  #1   167    REJECTED      1.00s          1.00s        4.00s         0.00s
+  #2   127    REJECTED      2.00s          4.00s        7.00s         2.00s
+  #3   125    REJECTED      3.00s          7.00s       10.00s         4.00s
+  #4   120    APPROVED      4.00s         10.00s       13.00s         6.00s
+  #5   179    REJECTED      5.00s         13.00s       16.00s         8.00s
+  #6   142    APPROVED      6.00s         16.00s       19.00s        10.00s
+  #7   109    REJECTED      7.00s         19.00s       22.00s        12.00s
+  #8   133    REJECTED      8.00s         22.00s       25.00s        14.00s
+  #9   117    REJECTED     10.00s         25.00s       28.00s        15.00s
+  #10  166    APPROVED     13.00s         28.00s       31.00s        15.00s
+  #11  168    APPROVED     16.00s         31.00s       34.00s        15.00s
+  #12  132    APPROVED     19.00s         34.00s       37.00s        15.00s
+  #13  113    REJECTED     22.00s         37.00s       40.00s        15.00s
+  #14  121    REJECTED     25.00s         40.00s       43.00s        15.00s
+  #15  164    APPROVED     28.00s         43.00s       46.00s        15.00s
+
+  Reservations submitted / processed : 15 / 15
+  Approved / rejected                : 6 / 9
+  Times the student found queue full : 7
+  Largest queue size reached         : 5 (capacity 5)
+  Average time waiting in the queue  : 10.73 s
+  Total running time                 : 46.01 s
+  Consistency checks                 : all passed
+  Mutexes and condition variables destroyed. Program finished.
+[exit status 0]

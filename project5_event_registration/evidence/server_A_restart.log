@@ -1,0 +1,17 @@
+[09:12:38.565] Loaded 11 saved registration(s) from evidence/registrations.csv
+[09:12:38.565] Event registration server listening on port 9101 (idle timeout 300 s)
+[09:12:38.565]   Event 101 AI Workshop            capacity 5, registered 2
+[09:12:38.565]   Event 102 Cybersecurity Seminar  capacity 4, registered 4
+[09:12:38.565]   Event 103 Research Conference    capacity 6, registered 5
+[09:12:38.592] Client #1 connected from 127.0.0.1:58088
+[09:12:38.592] Connected clients (1): #1 (not logged in)
+[09:12:38.592] Client #1: AUTH S1001 accepted (Amina)
+[09:12:38.592] Connected clients (1): #1 S1001
+[09:12:38.633] Client #1 (S1001) logged out (QUIT)
+[09:12:38.633] Connected clients (0): none
+[09:12:38.660] Shutting down: notifying 0 connected client(s)
+[09:12:38.660] Final registrations:
+[09:12:38.660]   101 AI Workshop            2/5: S1001 S1012
+[09:12:38.660]   102 Cybersecurity Seminar  4/4: S1002 S1003 S1004 S1005
+[09:12:38.660]   103 Research Conference    5/6: S1008 S1007 S1009 S1011 S1010
+[09:12:38.660] Server stopped after serving 1 connection(s)

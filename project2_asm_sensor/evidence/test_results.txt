@@ -1,0 +1,68 @@
+1. Input files (normal and -v output)
+  PASS  sensor_readings
+  PASS  sensor_readings -v
+  PASS  boundaries
+  PASS  boundaries -v
+  PASS  brief_example
+  PASS  brief_example -v
+  PASS  crlf_endings
+  PASS  crlf_endings -v
+  PASS  empty_file
+  PASS  empty_file -v
+  PASS  mixed_endings
+  PASS  mixed_endings -v
+  PASS  no_trailing_newline
+  PASS  no_trailing_newline -v
+  PASS  no_valid
+  PASS  no_valid -v
+  PASS  only_blank_lines
+  PASS  only_blank_lines -v
+2. Default input file
+  PASS  no arguments reads sensor_readings.txt
+3. Error handling
+  PASS  missing file -> "Error: cannot open 'tests/no_such_file.txt': No such file or directory"
+  PASS  directory instead of a file (read fails) -> "Error: cannot read 'tests': Is a directory"
+  PASS  file without read permission -> "Error: cannot open 'tests/build/no_permission.txt': Permission denied"
+  PASS  unknown option -> "Usage: sensor_stats [-v] [FILE]
+  FILE defaults to sensor_readings.txt; -v lists every record"
+  PASS  two file names -> "Usage: sensor_stats [-v] [FILE]
+  FILE defaults to sensor_readings.txt; -v lists every record"
+4. Records split across read() calls (small buffers)
+  PASS  BUF_SIZE=1 sensor_readings -v
+  PASS  BUF_SIZE=1 boundaries -v
+  PASS  BUF_SIZE=1 brief_example -v
+  PASS  BUF_SIZE=1 crlf_endings -v
+  PASS  BUF_SIZE=1 empty_file -v
+  PASS  BUF_SIZE=1 mixed_endings -v
+  PASS  BUF_SIZE=1 no_trailing_newline -v
+  PASS  BUF_SIZE=1 no_valid -v
+  PASS  BUF_SIZE=1 only_blank_lines -v
+  PASS  BUF_SIZE=2 sensor_readings -v
+  PASS  BUF_SIZE=2 boundaries -v
+  PASS  BUF_SIZE=2 brief_example -v
+  PASS  BUF_SIZE=2 crlf_endings -v
+  PASS  BUF_SIZE=2 empty_file -v
+  PASS  BUF_SIZE=2 mixed_endings -v
+  PASS  BUF_SIZE=2 no_trailing_newline -v
+  PASS  BUF_SIZE=2 no_valid -v
+  PASS  BUF_SIZE=2 only_blank_lines -v
+  PASS  BUF_SIZE=3 sensor_readings -v
+  PASS  BUF_SIZE=3 boundaries -v
+  PASS  BUF_SIZE=3 brief_example -v
+  PASS  BUF_SIZE=3 crlf_endings -v
+  PASS  BUF_SIZE=3 empty_file -v
+  PASS  BUF_SIZE=3 mixed_endings -v
+  PASS  BUF_SIZE=3 no_trailing_newline -v
+  PASS  BUF_SIZE=3 no_valid -v
+  PASS  BUF_SIZE=3 only_blank_lines -v
+  PASS  BUF_SIZE=7 sensor_readings -v
+  PASS  BUF_SIZE=7 boundaries -v
+  PASS  BUF_SIZE=7 brief_example -v
+  PASS  BUF_SIZE=7 crlf_endings -v
+  PASS  BUF_SIZE=7 empty_file -v
+  PASS  BUF_SIZE=7 mixed_endings -v
+  PASS  BUF_SIZE=7 no_trailing_newline -v
+  PASS  BUF_SIZE=7 no_valid -v
+  PASS  BUF_SIZE=7 only_blank_lines -v
+
+Passed: 60   Failed: 0

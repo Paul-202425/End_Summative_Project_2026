@@ -1,0 +1,14 @@
+Record 1: "25\r" -> valid (25)
+Record 2: "30\r" -> valid (30)
+Record 3: "invalid\r" -> INVALID: not an integer
+Record 4: "18\r" -> valid (18)
+Record 5: "\r" -> INVALID: empty record
+Record 6: "42\r" -> valid (42)
+Record 7: "-5\r" -> INVALID: out of range (0-100)
+
+Total records: 7
+Valid measurements: 4
+Invalid measurements: 3
+Sum of valid measurements: 115
+Minimum measurement: 18
+Maximum measurement: 42

@@ -1,0 +1,30 @@
+Python 3.14.4, best of 5 runs, times per call
+
+1,000 readings
+  function               C extension   pure Python  speed-up
+  filter_readings           0.011 ms      0.052 ms      4.6x
+  count_outliers            0.002 ms      0.033 ms     15.6x
+  moving_average            0.015 ms      0.086 ms      5.7x
+  maximum_difference        0.004 ms      0.019 ms      4.6x
+  sensor_summary            0.006 ms      0.059 ms     10.2x
+
+100,000 readings
+  function               C extension   pure Python  speed-up
+  filter_readings           0.835 ms      5.007 ms      6.0x
+  count_outliers            0.291 ms      3.235 ms     11.1x
+  moving_average            1.548 ms      8.531 ms      5.5x
+  maximum_difference        0.716 ms      1.893 ms      2.6x
+  sensor_summary            0.582 ms      6.472 ms     11.1x
+
+1,000,000 readings
+  function               C extension   pure Python  speed-up
+  filter_readings          13.389 ms     51.989 ms      3.9x
+  count_outliers            4.142 ms     32.497 ms      7.8x
+  moving_average           30.789 ms    100.451 ms      3.3x
+  maximum_difference        4.319 ms     18.389 ms      4.3x
+  sensor_summary            7.174 ms     63.206 ms      8.8x
+
+Numerical accuracy: moving_average of 200,000 readings near 1e9, window 50
+  largest error compared with exactly rounded sums (math.fsum):
+    C extension (Neumaier compensated sliding sum): 0.000e+00
+    plain running sum (total += new - old):          1.884e-05
